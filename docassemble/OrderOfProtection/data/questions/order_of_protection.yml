@@ -1135,7 +1135,7 @@ fields:
       **Emergency Order of Protection**
 
       * Judge can give this order on the same day you file, before ${other_parties[0].name_full()} is notified
-      * Lasts for 14 to 21 days
+      * Lasts for 14 to 21 days and may be extended if ${other_parties[0].name_full()} hasn't been served with court papers
       * After ${other_parties[0].name_full()} is served with court papers, you can ask for a long-term (Plenary) Order of Protection
   - Plenary Order of Protection: pop
     datatype: yesnowide
@@ -1156,7 +1156,7 @@ content: |
       **Emergency Order of Protection:**
 
       * Judge can give this order on the same day you file, before ${other_parties[0].name_full()} is notified
-      * Lasts for 14 to 21 days
+      * Lasts for 14 to 21 days and may be extended if ${other_parties[0].name_full()} hasn't been served with court papers
       * After ${other_parties[0].name_full()} is served with court papers, you can ask for a long-term (Plenary) Order of Protection
 
 
@@ -4373,7 +4373,7 @@ content: |
 objects:
   - op_instructions: ALDocument.using(title="Instructions", filename="instructions.pdf", has_addendum=False)
   - op_petition: ALDocument.using(title="Petition", filename="petition.pdf", has_addendum=False)
-  - op_schools: ALDocument.using(title="Confidential School or Daycare", filename="confidential_schools.pdf", has_addendum=False)
+  - op_schools: ALDocument.using(title="Confidential Locations to be Notified", filename="confidential_locations.pdf", has_addendum=False)
   - additional_incidents: ALDocument.using(title="Additional Incidents of Abuse", filename="additional_incidents.pdf", has_addendum=False)
   - additional_cases: ALDocument.using(title="Additional Case Information", filename="additional_cases.pdf", has_addendum=False)
   - emergency_op: ALDocument.using(title="Emergency Order of Protection (draft)", filename="emergency_op.pdf", has_addendum=False)
@@ -4692,16 +4692,16 @@ attachment:
       # page 4
     - "incident_date_1": ${ incidents[0].date }
     - "incident_time_1": ${ incidents[0].time }
-    - "incident_reason_1": ${ incidents[0].name.text }
-    - "incident_date_2": ${ incidents[1].date }
-    - "incident_time_2": ${ incidents[1].time }
-    - "incident_reason_2": ${ incidents[1].name.text }
-    - "incident_date_3": ${ incidents[2].date }
-    - "incident_time_3": ${ incidents[2].time }
-    - "incident_reason_3": ${ incidents[2].name.text }
-    - "incident_date_4": ${ incidents[3].date }
-    - "incident_time_4": ${ incidents[3].time }
-    - "incident_reason_4": ${ incidents[3].name.text }
+    - "incident_reason_1": ${ incidents[0].name.text}
+    - "incident_date_2": ${ incidents[1].date if incidents.number() > 1 else "" }
+    - "incident_time_2": ${ incidents[1].time if incidents.number() > 1 else ""  }
+    - "incident_reason_2": ${ incidents[1].name.text if incidents.number() > 1 else ""  }
+    - "incident_date_3": ${ incidents[2].date if incidents.number() > 2 else ""  }
+    - "incident_time_3": ${ incidents[2].time if incidents.number() > 2 else ""  }
+    - "incident_reason_3": ${ incidents[2].name.text if incidents.number() > 2 else ""  }
+    - "incident_date_4": ${ incidents[3].date if incidents.number() > 3 else ""  }
+    - "incident_time_4": ${ incidents[3].time if incidents.number() > 3 else ""  }
+    - "incident_reason_4": ${ incidents[3].name.text if incidents.number() > 3 else ""  }
     - "additional_incidents": ${ incidents.number() > 4 }
 
     - "no_abuse": ${ any((no_harassment, no_physical, no_stalking, no_willful, no_intimidation, no_exploitation, no_neglect, no_interference)) }
@@ -5506,27 +5506,27 @@ attachment:
     - "incident_date_1": ${ incidents[4].date }
     - "incident_time_1": ${ incidents[4].time }
     - "incident_reason_1": ${ incidents[4].name.text }
-    - "incident_date_2": ${ incidents[5].date }
-    - "incident_time_2": ${ incidents[5].time }
-    - "incident_reason_2": ${ incidents[5].name.text }
-    - "incident_date_3": ${ incidents[6].date }
-    - "incident_time_3": ${ incidents[6].time }
-    - "incident_reason_3": ${ incidents[6].name.text }
-    - "incident_date_4": ${ incidents[7].date }
-    - "incident_time_4": ${ incidents[7].time }
-    - "incident_reason_4": ${ incidents[7].name.text }
-    - "incident_date_5": ${ incidents[8].date }
-    - "incident_time_5": ${ incidents[8].time }
-    - "incident_reason_5": ${ incidents[8].name.text }
-    - "incident_date_6": ${ incidents[9].date }
-    - "incident_time_6": ${ incidents[9].time }
-    - "incident_reason_6": ${ incidents[9].name.text }
-    - "incident_date_7": ${ incidents[10].date }
-    - "incident_time_7": ${ incidents[10].time }
-    - "incident_reason_7": ${ incidents[10].name.text }
-    - "incident_date_8": ${ incidents[11].date }
-    - "incident_time_8": ${ incidents[11].time }
-    - "incident_reason_8": ${ incidents[11].name.text }
+    - "incident_date_2": ${ incidents[5].date if incidents.number() > 5 else "" }
+    - "incident_time_2": ${ incidents[5].time if incidents.number() > 5 else "" }
+    - "incident_reason_2": ${ incidents[5].name.text if incidents.number() > 5 else "" }
+    - "incident_date_3": ${ incidents[6].date if incidents.number() > 6 else "" }
+    - "incident_time_3": ${ incidents[6].time if incidents.number() > 6 else "" }
+    - "incident_reason_3": ${ incidents[6].name.text if incidents.number() > 6 else "" }
+    - "incident_date_4": ${ incidents[7].date if incidents.number() > 7 else "" }
+    - "incident_time_4": ${ incidents[7].time if incidents.number() > 7 else "" }
+    - "incident_reason_4": ${ incidents[7].name.text if incidents.number() > 7 else "" }
+    - "incident_date_5": ${ incidents[8].date if incidents.number() > 8 else "" }
+    - "incident_time_5": ${ incidents[8].time if incidents.number() > 8 else "" }
+    - "incident_reason_5": ${ incidents[8].name.text if incidents.number() > 8 else "" }
+    - "incident_date_6": ${ incidents[9].date if incidents.number() > 9 else "" }
+    - "incident_time_6": ${ incidents[9].time if incidents.number() > 9 else "" }
+    - "incident_reason_6": ${ incidents[9].name.text if incidents.number() > 9 else "" }
+    - "incident_date_7": ${ incidents[10].date if incidents.number() > 10 else "" }
+    - "incident_time_7": ${ incidents[10].time if incidents.number() > 10 else "" }
+    - "incident_reason_7": ${ incidents[10].name.text if incidents.number() > 10 else "" }
+    - "incident_date_8": ${ incidents[11].date if incidents.number() > 11 else "" }
+    - "incident_time_8": ${ incidents[11].time if incidents.number() > 11 else "" }
+    - "incident_reason_8": ${ incidents[11].name.text if incidents.number() > 11 else "" }
 ---
 attachment:
   variable name: additional_cases[i]
