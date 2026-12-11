@@ -530,7 +530,7 @@ subquestion: |
   
   Cook County after-hours court clerks and judges are available **only**:
 
-  * Monday through Friday: 9:00 PM to 3:00 AM
+  * Monday through Friday: 6:00 PM to 12:00 AM midnight
   * Saturday and Sunday: 1:00 PM to 6:00 PM
 
   <div class="alert alert-info ilao-info" role="alert">
@@ -4640,48 +4640,52 @@ attachment:
     - "has_other_ops_yes": ${ has_other_ops == "Yes" }
     - "has_other_ops_no": ${ has_other_ops == "No" }
     - "has_other_ops_idk": ${ has_other_ops == "I don't know" }
-    - "other_ops_people_1": ${ other_ops[0].name.text }
-    - "other_ops_case_number_1": ${ other_ops[0].case_number }
-    - "other_ops_state_county_1": ${ other_ops[0].county + ", " + other_ops[0].state }
-    - "other_ops_year_1": ${ other_ops[0].year }
-    - "other_ops_pending_yes_1": ${ True if other_ops[0].is_pending else ''  }
-    - "other_ops_pending_no_1": ${ True if not other_ops[0].is_pending else '' }
-    - "other_ops_people_2": ${ other_ops[1].name.text }
-    - "other_ops_case_number_2": ${ other_ops[1].case_number }
-    - "other_ops_state_county_2": ${ other_ops[1].county + ", " + other_ops[1].state }
-    - "other_ops_year_2": ${ other_ops[1].year }
-    - "other_ops_pending_yes_2": ${ True if other_ops[1].is_pending else ''  }
-    - "other_ops_pending_no_2": ${ True if not other_ops[1].is_pending else '' }
-    - "other_ops_people_3": ${ other_ops[2].name.text }
-    - "other_ops_case_number_3": ${ other_ops[2].case_number }
-    - "other_ops_state_county_3": ${ other_ops[2].county + ", " + other_ops[2].state }
-    - "other_ops_year_3": ${ other_ops[2].year }
-    - "other_ops_pending_yes_3": ${ True if other_ops[2].is_pending else ''  }
-    - "other_ops_pending_no_3": ${ True if not other_ops[2].is_pending else '' }
-    - "other_ops_additional": ${ other_ops.number() > 3 } 
+
+    - "other_ops_people_1": ${ other_ops[0].name.text if has_other_ops == "Yes" else "" }
+    - "other_ops_case_number_1": ${ other_ops[0].case_number if has_other_ops == "Yes" else "" }
+    - "other_ops_state_county_1": ${ other_ops[0].county + ", " + other_ops[0].state if has_other_ops == "Yes" else ""  }
+    - "other_ops_year_1": ${ other_ops[0].year if has_other_ops == "Yes" else "" }
+    - "other_ops_pending_yes_1": ${ True if has_other_ops == "Yes" and other_ops[0].is_pending else ''  }
+    - "other_ops_pending_no_1": ${ True if has_other_ops == "Yes" and not other_ops[0].is_pending else '' }
+    - "other_ops_people_2": ${ other_ops[1].name.text if has_other_ops == "Yes" and other_ops.number() > 1 else "" }
+    - "other_ops_case_number_2": ${ other_ops[1].case_number if has_other_ops == "Yes" and other_ops.number() > 1 else "" }
+    - "other_ops_state_county_2": ${ other_ops[1].county + ", " + other_ops[1].state if has_other_ops == "Yes" and other_ops.number() > 1 else "" }
+    - "other_ops_year_2": ${ other_ops[1].year if has_other_ops == "Yes" and other_ops.number() > 1 else "" }
+    - "other_ops_pending_yes_2": ${ True if has_other_ops == "Yes" and other_ops.number() > 1 and other_ops[1].is_pending else '' }
+    - "other_ops_pending_no_2": ${ True if has_other_ops == "Yes" and other_ops.number() > 1 and not other_ops[1].is_pending else '' }
+    - "other_ops_people_3": ${ other_ops[2].name.text if has_other_ops == "Yes" and other_ops.number() > 2 else "" }
+    - "other_ops_case_number_3": ${ other_ops[2].case_number if has_other_ops == "Yes" and other_ops.number() > 2 else "" }
+    - "other_ops_state_county_3": ${ other_ops[2].county + ", " + other_ops[2].state if has_other_ops == "Yes" and other_ops.number() > 2 else "" }
+    - "other_ops_year_3": ${ other_ops[2].year if has_other_ops == "Yes" and other_ops.number() > 2 else "" }
+    - "other_ops_pending_yes_3": ${ True if has_other_ops == "Yes" and other_ops.number() > 2 and other_ops[2].is_pending else '' }
+    - "other_ops_pending_no_3": ${ True if has_other_ops == "Yes" and other_ops.number() > 2 and not other_ops[2].is_pending else '' }
+    - "other_ops_additional": ${ True if has_other_ops == "Yes" and other_ops.number() > 3 else ""}
+    
     - "has_other_cases_yes": ${ has_other_cases == "Yes" }
     - "has_other_cases_no": ${ has_other_cases == "No" }
     - "has_other_cases_idk": ${ has_other_cases == "I don't know" }
-    - "other_cases_people_1": ${ other_cases[0].name.text }
-    - "other_cases_state_county_1": ${ other_cases[0].county + ", " + other_cases[0].state }
-    - "other_cases_case_number_1": ${ other_cases[0].case_number }
-    - "other_cases_year_1": ${ other_cases[0].year }
-    - "other_cases_pending_yes_1": ${ True if other_cases[0].is_pending else ''  }
-    - "other_cases_pending_no_1": ${ True if not other_cases[0].is_pending else '' }
-      
-    - "other_cases_people_2": ${ other_cases[1].name.text }
-    - "other_cases_state_county_2": ${ other_cases[1].county + ", " + other_cases[1].state }
-    - "other_cases_case_number_2": ${ other_cases[1].case_number }
-    - "other_cases_year_2": ${ other_cases[1].year }
-    - "other_cases_pending_yes_2": ${ True if other_cases[1].is_pending else ''  }
-    - "other_cases_pending_no_2": ${ True if not other_cases[1].is_pending else '' }
 
-    - "other_cases_people_3": ${ other_cases[2].name.text }
-    - "other_cases_state_county_3": ${ other_cases[2].county + ", " + other_cases[2].state }
-    - "other_cases_case_number_3": ${ other_cases[2].case_number }
-    - "other_cases_year_3": ${ other_cases[2].year }
-    - "other_cases_pending_yes_3": ${ True if other_cases[2].is_pending else ''  }
-    - "other_cases_pending_no_3": ${ True if not other_cases[2].is_pending else '' }
+    - "other_cases_people_1": ${ other_cases[0].name.text if has_other_cases == "Yes" else "" }
+    - "other_cases_state_county_1": ${ other_cases[0].county + ", " + other_cases[0].state if has_other_cases == "Yes" else ""  }
+    - "other_cases_case_number_1": ${ other_cases[0].case_number  if has_other_cases == "Yes" else "" }
+    - "other_cases_year_1": ${ other_cases[0].year  if has_other_cases == "Yes" else "" }
+    - "other_cases_pending_yes_1": ${ True if has_other_cases == "Yes" and other_cases[0].is_pending else ""  }
+    - "other_cases_pending_no_1": ${ True if has_other_cases == "Yes" and not other_cases[0].is_pending else '' }
+      
+    - "other_cases_people_2": ${ other_cases[1].name.text if has_other_cases == "Yes" and other_cases.number() > 1 else "" }
+    - "other_cases_state_county_2": ${ other_cases[1].county + ", " + other_cases[1].state if has_other_cases == "Yes" and other_cases.number() > 1 else "" }
+    - "other_cases_case_number_2": ${ other_cases[1].case_number if has_other_cases == "Yes" and other_cases.number() > 1 else "" }
+    - "other_cases_year_2": ${ other_cases[1].year if has_other_cases == "Yes" and other_cases.number() > 1 else "" }
+    - "other_cases_pending_yes_2": ${ True if has_other_cases == "Yes" and other_cases.number() > 1 and other_cases[1].is_pending else '' }
+    - "other_cases_pending_no_2": ${ True if has_other_cases == "Yes" and other_cases.number() > 1 and not other_cases[1].is_pending else '' }
+
+    - "other_cases_people_3": ${ other_cases[2].name.text if has_other_cases == "Yes" and other_cases.number() > 2 else "" }
+    - "other_cases_state_county_3": ${ other_cases[2].county + ", " + other_cases[2].state if has_other_cases == "Yes" and other_cases.number() > 2 else "" }
+    - "other_cases_case_number_3": ${ other_cases[2].case_number if has_other_cases == "Yes" and other_cases.number() > 2 else "" }
+    - "other_cases_year_3": ${ other_cases[2].year if has_other_cases == "Yes" and other_cases.number() > 2 else "" }
+    - "other_cases_pending_yes_3": ${ True if has_other_cases == "Yes" and other_cases.number() > 2 and other_cases[2].is_pending else '' }
+    - "other_cases_pending_no_3": ${ True if has_other_cases == "Yes" and other_cases.number() > 2 and not other_cases[2].is_pending else '' }
+    
     - "other_cases_additional": ${ other_cases.number() > 3 } 
     
     - "jurisdiction_petitioner_lives_here": ${ jurisdiction_type['I live here'] }
@@ -4990,55 +4994,57 @@ attachment:
 
       # page 7    
     - "care_and_possession_of_children": ${ minor_kids_with_respondent } 
-    - "minor_kids_with_respondent": ${ minor_kids_with_respondent }
-    - "shared_kids_1_name": ${ shared_kids[0].name_full() if  minor_kids_with_respondent else '' }
-    - "shared_kids_1_age": ${ shared_kids[0].age_in_years() if minor_kids_with_respondent else '' }
-    - "shared_kids_1_state": ${ shared_kids[0].address.state if minor_kids_with_respondent else '' }
-    - "shared_kids_1_pet_par": ${ True if minor_kids_with_respondent and shared_kids[0].pet_parentage == True else "" }
-    - "shared_kids_1_res_par": ${ True if minor_kids_with_respondent and shared_kids[0].res_parentage == True else "" }
-    - "shared_kids_1_idk_par": ${ True if minor_kids_with_respondent and (shared_kids[0].pet_parentage == None and shared_kids[0].res_parentage == None) else "" }
-    - "shared_kids_1_include_yes": ${ shared_kids[0].protect if minor_kids_with_respondent else '' }
-    - "shared_kids_1_include_no": ${ True if minor_kids_with_respondent and shared_kids[0].protect == False else '' }
-    - "shared_kids_2_name": ${ shared_kids[1].name_full() if  minor_kids_with_respondent else '' }
-    - "shared_kids_2_age": ${ shared_kids[1].age_in_years() if minor_kids_with_respondent else '' }
-    - "shared_kids_2_state": ${ shared_kids[1].address.state if minor_kids_with_respondent else '' }
-    - "shared_kids_2_pet_par": ${ True if minor_kids_with_respondent and shared_kids[1].pet_parentage == True else "" }
-    - "shared_kids_2_res_par": ${ True if minor_kids_with_respondent and shared_kids[1].res_parentage == False else "" }
-    - "shared_kids_2_idk_par": ${ True if minor_kids_with_respondent and (shared_kids[1].pet_parentage == None and shared_kids[1].res_parentage == None) else "" }
-    - "shared_kids_2_include_yes": ${ shared_kids[1].protect if minor_kids_with_respondent else '' }
-    - "shared_kids_2_include_no": ${ True if minor_kids_with_respondent and shared_kids[1].protect == False else '' }
-    - "shared_kids_3_name": ${ shared_kids[2].name_full() if  minor_kids_with_respondent else '' }
-    - "shared_kids_3_age": ${ shared_kids[2].age_in_years() if minor_kids_with_respondent else '' }
-    - "shared_kids_3_state": ${ shared_kids[2].address.state if minor_kids_with_respondent else '' }
-    - "shared_kids_3_pet_par": ${ True if minor_kids_with_respondent and shared_kids[2].pet_parentage == True else "" }
-    - "shared_kids_3_res_par": ${ True if minor_kids_with_respondent and shared_kids[2].res_parentage == False else "" }
-    - "shared_kids_3_idk_par": ${ True if minor_kids_with_respondent and (shared_kids[2].pet_parentage == None and shared_kids[2].res_parentage == None) else "" }
-    - "shared_kids_3_include_yes": ${ shared_kids[2].protect if minor_kids_with_respondent else '' }
-    - "shared_kids_3_include_no": ${ True if minor_kids_with_respondent and shared_kids[2].protect == False else '' }
-    - "shared_kids_4_name": ${ shared_kids[3].name_full() if  minor_kids_with_respondent else '' }
-    - "shared_kids_4_age": ${ shared_kids[3].age_in_years() if minor_kids_with_respondent else '' }
-    - "shared_kids_4_state": ${ shared_kids[3].address.state if minor_kids_with_respondent else '' }
-    - "shared_kids_4_pet_par": ${ True if minor_kids_with_respondent and shared_kids[3].pet_parentage == True else "" }
-    - "shared_kids_4_res_par": ${ True if minor_kids_with_respondent and shared_kids[3].res_parentage == False else "" }
-    - "shared_kids_4_idk_par": ${ True if minor_kids_with_respondent and (shared_kids[3].pet_parentage == None and shared_kids[3].res_parentage == None) else "" }
-    - "shared_kids_4_include_yes": ${ shared_kids[3].protect if minor_kids_with_respondent else '' }
-    - "shared_kids_4_include_no": ${ True if minor_kids_with_respondent and shared_kids[3].protect == False else '' }
-    - "shared_kids_5_name": ${ shared_kids[4].name_full() if  minor_kids_with_respondent else '' }
-    - "shared_kids_5_age": ${ shared_kids[4].age_in_years() if minor_kids_with_respondent else '' }
-    - "shared_kids_5_state": ${ shared_kids[4].address.state if minor_kids_with_respondent else '' }
-    - "shared_kids_5_pet_par": ${ True if minor_kids_with_respondent and shared_kids[4].pet_parentage == True else "" }
-    - "shared_kids_5_res_par": ${ True if minor_kids_with_respondent and shared_kids[4].res_parentage == False else "" }
-    - "shared_kids_5_idk_par": ${ True if minor_kids_with_respondent and (shared_kids[4].pet_parentage == None and shared_kids[4].res_parentage == None) else "" }
-    - "shared_kids_5_include_yes": ${ shared_kids[4].protect if minor_kids_with_respondent else '' }
-    - "shared_kids_5_include_no": ${ True if minor_kids_with_respondent and shared_kids[4].protect == False else '' }
-    - "shared_kids_6_name": ${ shared_kids[5].name_full() if  minor_kids_with_respondent else '' }
-    - "shared_kids_6_age": ${ shared_kids[5].age_in_years() if minor_kids_with_respondent else '' }
-    - "shared_kids_6_state": ${ shared_kids[5].address.state if minor_kids_with_respondent else '' }
-    - "shared_kids_6_pet_par": ${ True if minor_kids_with_respondent and shared_kids[5].pet_parentage == True else "" }
-    - "shared_kids_6_res_par": ${ True if minor_kids_with_respondent and shared_kids[5].res_parentage == False else "" }
-    - "shared_kids_6_idk_par": ${ True if minor_kids_with_respondent and (shared_kids[5].pet_parentage == None and shared_kids[5].res_parentage == None) else "" }
-    - "shared_kids_6_include_yes": ${ shared_kids[5].protect if minor_kids_with_respondent else '' }
-    - "shared_kids_6_include_no": ${ True if minor_kids_with_respondent and shared_kids[5].protect == False else '' }
+    - "minor_kids_with_respondent": ${ minor_kids_with_respondent }      
+
+    - "shared_kids_1_name": ${ shared_kids[0].name_full() if minor_kids_with_respondent == True and shared_kids.number() > 0 and protect_shared_kids == True else '' }
+    - "shared_kids_1_age": ${ shared_kids[0].age_in_years() if minor_kids_with_respondent == True and shared_kids.number() > 0 and protect_shared_kids == True else '' }
+    - "shared_kids_1_state": ${ shared_kids[0].address.state if minor_kids_with_respondent == True and shared_kids.number() > 0 and protect_shared_kids == True else '' }
+    - "shared_kids_1_pet_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 0 and protect_shared_kids == True and shared_kids[0].pet_parentage == True else "" }
+    - "shared_kids_1_res_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 0 and protect_shared_kids == True and shared_kids[0].res_parentage == True else "" }
+    - "shared_kids_1_idk_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 0 and protect_shared_kids == True and (shared_kids[0].pet_parentage == None and shared_kids[0].res_parentage == None) else "" }
+    - "shared_kids_1_include_yes": ${ shared_kids[0].protect if minor_kids_with_respondent == True and shared_kids.number() > 0 and protect_shared_kids == True else '' }
+    - "shared_kids_1_include_no": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 0 and protect_shared_kids == True and shared_kids[0].protect == False else '' }
+    - "shared_kids_2_name": ${ shared_kids[1].name_full() if minor_kids_with_respondent == True and shared_kids.number() > 1 and protect_shared_kids == True else '' }
+    - "shared_kids_2_age": ${ shared_kids[1].age_in_years() if minor_kids_with_respondent == True and shared_kids.number() > 1 and protect_shared_kids == True else '' }
+    - "shared_kids_2_state": ${ shared_kids[1].address.state if minor_kids_with_respondent == True and shared_kids.number() > 1 and protect_shared_kids == True else '' }
+    - "shared_kids_2_pet_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 1 and protect_shared_kids == True and shared_kids[1].pet_parentage == True else "" }
+    - "shared_kids_2_res_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 1 and protect_shared_kids == True and shared_kids[1].res_parentage == True else "" }
+    - "shared_kids_2_idk_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 1 and protect_shared_kids == True and (shared_kids[1].pet_parentage == None and shared_kids[1].res_parentage == None) else "" }
+    - "shared_kids_2_include_yes": ${ shared_kids[1].protect if minor_kids_with_respondent == True and shared_kids.number() > 1 and protect_shared_kids == True else '' }
+    - "shared_kids_2_include_no": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 1 and protect_shared_kids == True and shared_kids[1].protect == False else '' }
+    - "shared_kids_3_name": ${ shared_kids[2].name_full() if minor_kids_with_respondent == True and shared_kids.number() > 2 and protect_shared_kids == True else '' }
+    - "shared_kids_3_age": ${ shared_kids[2].age_in_years() if minor_kids_with_respondent == True and shared_kids.number() > 2 and protect_shared_kids == True else '' }
+    - "shared_kids_3_state": ${ shared_kids[2].address.state if minor_kids_with_respondent == True and shared_kids.number() > 2 and protect_shared_kids == True else '' }
+    - "shared_kids_3_pet_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 2 and protect_shared_kids == True and shared_kids[2].pet_parentage == True else "" }
+    - "shared_kids_3_res_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 2 and protect_shared_kids == True and shared_kids[2].res_parentage == True else "" }
+    - "shared_kids_3_idk_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 2 and protect_shared_kids == True and (shared_kids[2].pet_parentage == None and shared_kids[2].res_parentage == None) else "" }
+    - "shared_kids_3_include_yes": ${ shared_kids[2].protect if minor_kids_with_respondent == True and shared_kids.number() > 2 and protect_shared_kids == True else '' }
+    - "shared_kids_3_include_no": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 2 and protect_shared_kids == True and shared_kids[2].protect == False else '' }
+    - "shared_kids_4_name": ${ shared_kids[3].name_full() if minor_kids_with_respondent == True and shared_kids.number() > 3 and protect_shared_kids == True else '' }
+    - "shared_kids_4_age": ${ shared_kids[3].age_in_years() if minor_kids_with_respondent == True and shared_kids.number() > 3 and protect_shared_kids == True else '' }
+    - "shared_kids_4_state": ${ shared_kids[3].address.state if minor_kids_with_respondent == True and shared_kids.number() > 3 and protect_shared_kids == True else '' }
+    - "shared_kids_4_pet_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 3 and protect_shared_kids == True and shared_kids[3].pet_parentage == True else "" }
+    - "shared_kids_4_res_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 3 and protect_shared_kids == True and shared_kids[3].res_parentage == True else "" }
+    - "shared_kids_4_idk_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 3 and protect_shared_kids == True and (shared_kids[3].pet_parentage == None and shared_kids[3].res_parentage == None) else "" }
+    - "shared_kids_4_include_yes": ${ shared_kids[3].protect if minor_kids_with_respondent == True and shared_kids.number() > 3 and protect_shared_kids == True else '' }
+    - "shared_kids_4_include_no": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 3 and protect_shared_kids == True and shared_kids[3].protect == False else '' }
+    - "shared_kids_5_name": ${ shared_kids[4].name_full() if minor_kids_with_respondent == True and shared_kids.number() > 4 and protect_shared_kids == True else '' }
+    - "shared_kids_5_age": ${ shared_kids[4].age_in_years() if minor_kids_with_respondent == True and shared_kids.number() > 4 and protect_shared_kids == True else '' }
+    - "shared_kids_5_state": ${ shared_kids[4].address.state if minor_kids_with_respondent == True and shared_kids.number() > 4 and protect_shared_kids == True else '' }
+    - "shared_kids_5_pet_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 4 and protect_shared_kids == True and shared_kids[4].pet_parentage == True else "" }
+    - "shared_kids_5_res_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 4 and protect_shared_kids == True and shared_kids[4].res_parentage == True else "" }
+    - "shared_kids_5_idk_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 4 and protect_shared_kids == True and (shared_kids[4].pet_parentage == None and shared_kids[4].res_parentage == None) else "" }
+    - "shared_kids_5_include_yes": ${ shared_kids[4].protect if minor_kids_with_respondent == True and shared_kids.number() > 4 and protect_shared_kids == True else '' }
+    - "shared_kids_5_include_no": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 4 and protect_shared_kids == True and shared_kids[4].protect == False else '' }
+    - "shared_kids_6_name": ${ shared_kids[5].name_full() if minor_kids_with_respondent == True and shared_kids.number() > 5 and protect_shared_kids == True else '' }
+    - "shared_kids_6_age": ${ shared_kids[5].age_in_years() if minor_kids_with_respondent == True and shared_kids.number() > 5 and protect_shared_kids == True else '' }
+    - "shared_kids_6_state": ${ shared_kids[5].address.state if minor_kids_with_respondent == True and shared_kids.number() > 5 and protect_shared_kids == True else '' }
+    - "shared_kids_6_pet_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 5 and protect_shared_kids == True and shared_kids[5].pet_parentage == True else "" }
+    - "shared_kids_6_res_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 5 and protect_shared_kids == True and shared_kids[5].res_parentage == True else "" }
+    - "shared_kids_6_idk_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 5 and protect_shared_kids == True and (shared_kids[5].pet_parentage == None and shared_kids[5].res_parentage == None) else "" }
+    - "shared_kids_6_include_yes": ${ shared_kids[5].protect if minor_kids_with_respondent == True and shared_kids.number() > 5 and protect_shared_kids == True else '' }
+    - "shared_kids_6_include_no": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 5 and protect_shared_kids == True and shared_kids[5].protect == False else '' }
+    
     - "children_live_in_il": ${ True if children_live_in_il and minor_kids_with_respondent and court_make_children_decisions else '' }
     - "children_removed_from_il": ${ True if children_removed_from_il and minor_kids_with_respondent and court_make_children_decisions else '' }
     - "children_fled": ${ True if children_fled and minor_kids_with_respondent and court_make_children_decisions else '' }
@@ -5555,102 +5561,96 @@ attachment:
       
     - "has_other_ops_yes": ${ True if has_other_ops == "Yes" and other_ops.number() > 3 else ''  }
     - "has_other_ops_no": ${ has_other_ops == "No" }
-    - "has_other_ops_idk": ${ has_other_ops == "I don't know" }
-      
-    - "other_ops_people_1": ${ other_ops[3].name.text }
-    - "other_ops_state_county_1": ${ other_ops[3].county + ", " + other_ops[3].state }
-    - "other_ops_year_1": ${ other_ops[3].year }
-    - "other_ops_people_2": ${ other_ops[4].name.text }
-    - "other_ops_state_county_2": ${ other_ops[4].county + ", " + other_ops[4].state }
-    - "other_ops_year_2": ${ other_ops[4].year }
-    - "other_ops_people_3": ${ other_ops[5].name.text }
-    - "other_ops_state_county_3": ${ other_ops[5].county + ", " + other_ops[5].state }
-    - "other_ops_year_3": ${ other_ops[5].year }
-    - "other_ops_people_4": ${ other_ops[6].name.text }
-    - "other_ops_state_county_4": ${ other_ops[6].county + ", " + other_ops[6].state }
-    - "other_ops_year_4": ${ other_ops[6].year }
-    - "other_ops_people_5": ${ other_ops[7].name.text }
-    - "other_ops_state_county_5": ${ other_ops[7].county + ", " + other_ops[7].state }
-    - "other_ops_year_5": ${ other_ops[7].year }
-    - "other_ops_people_6": ${ other_ops[8].name.text }
-    - "other_ops_state_county_6": ${ other_ops[8].county + ", " + other_ops[8].state }
-    - "other_ops_year_6": ${ other_ops[8].year }
+    - "has_other_ops_idk": ${ has_other_ops == "I don't know" }     
 
-    - "other_ops_case_number_1": ${ other_ops[3].case_number }
-    - "other_ops_pending_yes_1": ${ True if other_ops[3].is_pending else ''  }
-    - "other_ops_pending_no_1": ${ True if not other_ops[3].is_pending else '' }
+    - "other_ops_people_1": ${ other_ops[3].name.text if has_other_ops == "Yes" and other_ops.number() > 3 else "" }
+    - "other_ops_state_county_1": ${ other_ops[3].county + ", " + other_ops[3].state if has_other_ops == "Yes" and other_ops.number() > 3 else "" }
+    - "other_ops_year_1": ${ other_ops[3].year if has_other_ops == "Yes" and other_ops.number() > 3 else "" }
+    - "other_ops_case_number_1": ${ other_ops[3].case_number if has_other_ops == "Yes" and other_ops.number() > 3 else "" }
+    - "other_ops_pending_yes_1": ${ True if has_other_ops == "Yes" and other_ops.number() > 3 and other_ops[3].is_pending else '' }
+    - "other_ops_pending_no_1": ${ True if has_other_ops == "Yes" and other_ops.number() > 3 and not other_ops[3].is_pending else '' }
 
-    - "other_ops_case_number_2": ${ other_ops[4].case_number }
-    - "other_ops_pending_yes_2": ${ True if other_ops[4].is_pending else ''  }
-    - "other_ops_pending_no_2": ${ True if not other_ops[4].is_pending else '' }
+    - "other_ops_people_2": ${ other_ops[4].name.text if has_other_ops == "Yes" and other_ops.number() > 4 else "" }
+    - "other_ops_state_county_2": ${ other_ops[4].county + ", " + other_ops[4].state if has_other_ops == "Yes" and other_ops.number() > 4 else "" }
+    - "other_ops_year_2": ${ other_ops[4].year if has_other_ops == "Yes" and other_ops.number() > 4 else "" }
+    - "other_ops_case_number_2": ${ other_ops[4].case_number if has_other_ops == "Yes" and other_ops.number() > 4 else "" }
+    - "other_ops_pending_yes_2": ${ True if has_other_ops == "Yes" and other_ops.number() > 4 and other_ops[4].is_pending else '' }
+    - "other_ops_pending_no_2": ${ True if has_other_ops == "Yes" and other_ops.number() > 4 and not other_ops[4].is_pending else '' }
 
-    - "other_ops_case_number_3": ${ other_ops[5].case_number }
-    - "other_ops_pending_yes_3": ${ True if other_ops[5].is_pending else ''  }
-    - "other_ops_pending_no_3": ${ True if not other_ops[5].is_pending else '' }
+    - "other_ops_people_3": ${ other_ops[5].name.text if has_other_ops == "Yes" and other_ops.number() > 5 else "" }
+    - "other_ops_state_county_3": ${ other_ops[5].county + ", " + other_ops[5].state if has_other_ops == "Yes" and other_ops.number() > 5 else "" }
+    - "other_ops_year_3": ${ other_ops[5].year if has_other_ops == "Yes" and other_ops.number() > 5 else "" }
+    - "other_ops_case_number_3": ${ other_ops[5].case_number if has_other_ops == "Yes" and other_ops.number() > 5 else "" }
+    - "other_ops_pending_yes_3": ${ True if has_other_ops == "Yes" and other_ops.number() > 5 and other_ops[5].is_pending else '' }
+    - "other_ops_pending_no_3": ${ True if has_other_ops == "Yes" and other_ops.number() > 5 and not other_ops[5].is_pending else '' }
 
-    - "other_ops_case_number_4": ${ other_ops[6].case_number }
-    - "other_ops_pending_yes_4": ${ True if other_ops[6].is_pending else ''  }
-    - "other_ops_pending_no_4": ${ True if not other_ops[6].is_pending else '' }
+    - "other_ops_people_4": ${ other_ops[6].name.text if has_other_ops == "Yes" and other_ops.number() > 6 else "" }
+    - "other_ops_state_county_4": ${ other_ops[6].county + ", " + other_ops[6].state if has_other_ops == "Yes" and other_ops.number() > 6 else "" }
+    - "other_ops_year_4": ${ other_ops[6].year if has_other_ops == "Yes" and other_ops.number() > 6 else "" }
+    - "other_ops_case_number_4": ${ other_ops[6].case_number if has_other_ops == "Yes" and other_ops.number() > 6 else "" }
+    - "other_ops_pending_yes_4": ${ True if has_other_ops == "Yes" and other_ops.number() > 6 and other_ops[6].is_pending else '' }
+    - "other_ops_pending_no_4": ${ True if has_other_ops == "Yes" and other_ops.number() > 6 and not other_ops[6].is_pending else '' }
 
-    - "other_ops_case_number_5": ${ other_ops[7].case_number }
-    - "other_ops_pending_yes_5": ${ True if other_ops[7].is_pending else ''  }
-    - "other_ops_pending_no_5": ${ True if not other_ops[7].is_pending else '' }
+    - "other_ops_people_5": ${ other_ops[7].name.text if has_other_ops == "Yes" and other_ops.number() > 7 else "" }
+    - "other_ops_state_county_5": ${ other_ops[7].county + ", " + other_ops[7].state if has_other_ops == "Yes" and other_ops.number() > 7 else "" }
+    - "other_ops_year_5": ${ other_ops[7].year if has_other_ops == "Yes" and other_ops.number() > 7 else "" }
+    - "other_ops_case_number_5": ${ other_ops[7].case_number if has_other_ops == "Yes" and other_ops.number() > 7 else "" }
+    - "other_ops_pending_yes_5": ${ True if has_other_ops == "Yes" and other_ops.number() > 7 and other_ops[7].is_pending else '' }
+    - "other_ops_pending_no_5": ${ True if has_other_ops == "Yes" and other_ops.number() > 7 and not other_ops[7].is_pending else '' }
 
-    - "other_ops_case_number_6": ${ other_ops[8].case_number }
-    - "other_ops_pending_yes_6": ${ True if other_ops[8].is_pending else ''  }
-    - "other_ops_pending_no_6": ${ True if not other_ops[8].is_pending else '' }
-
-    - "other_ops_case_number_7": ${ other_ops[9].case_number }
-    - "other_ops_pending_yes_7": ${ True if other_ops[9].is_pending else ''  }
-    - "other_ops_pending_no_7": ${ True if not other_ops[9].is_pending else '' }    
+    - "other_ops_people_6": ${ other_ops[8].name.text if has_other_ops == "Yes" and other_ops.number() > 8 else "" }
+    - "other_ops_state_county_6": ${ other_ops[8].county + ", " + other_ops[8].state if has_other_ops == "Yes" and other_ops.number() > 8 else "" }
+    - "other_ops_year_6": ${ other_ops[8].year if has_other_ops == "Yes" and other_ops.number() > 8 else "" }
+    - "other_ops_case_number_6": ${ other_ops[8].case_number if has_other_ops == "Yes" and other_ops.number() > 8 else "" }
+    - "other_ops_pending_yes_6": ${ True if has_other_ops == "Yes" and other_ops.number() > 8 and other_ops[8].is_pending else '' }
+    - "other_ops_pending_no_6": ${ True if has_other_ops == "Yes" and other_ops.number() > 8 and not other_ops[8].is_pending else '' }
+    
     
     - "has_other_cases_yes": ${ True if has_other_cases == "Yes" and other_cases.number() > 3 else '' }
     - "has_other_cases_no": ${ has_other_cases == "No" }
     - "has_other_cases_idk": ${ has_other_cases == "I don't know" }
-    
-    - "other_cases_people_1": ${ other_cases[3].name.text }
-    - "other_cases_state_county_1": ${ other_cases[3].county + ", " + other_cases[3].state }
-    - "other_cases_year_1": ${ other_cases[3].year }
-    - "other_cases_people_2": ${ other_cases[4].name.text }
-    - "other_cases_state_county_2": ${ other_cases[4].county + ", " + other_cases[4].state }
-    - "other_cases_year_2": ${ other_cases[4].year }
-    - "other_cases_people_3": ${ other_cases[5].name.text }
-    - "other_cases_state_county_3": ${ other_cases[5].county + ", " + other_cases[5].state }
-    - "other_cases_year_3": ${ other_cases[5].year }
-    - "other_cases_people_4": ${ other_cases[6].name.text }
-    - "other_cases_state_county_4": ${ other_cases[6].county + ", " + other_cases[6].state }
-    - "other_cases_year_4": ${ other_cases[6].year }
-    - "other_cases_people_5": ${ other_cases[7].name.text }
-    - "other_cases_state_county_5": ${ other_cases[7].county + ", " + other_cases[7].state }
-    - "other_cases_year_5": ${ other_cases[7].year }
-    - "other_cases_people_6": ${ other_cases[8].name.text }
-    - "other_cases_state_county_6": ${ other_cases[8].county + ", " + other_cases[8].state }
-    - "other_cases_year_6": ${ other_cases[8].year }
-      
-    - "other_cases_case_number_1": ${ other_cases[3].case_number }
-    - "other_cases_pending_yes_1": ${ True if other_cases[3].is_pending else ''  }
-    - "other_cases_pending_no_1": ${ True if not other_cases[3].is_pending else '' }
 
-    - "other_cases_case_number_2": ${ other_cases[4].case_number }
-    - "other_cases_pending_yes_2": ${ True if other_cases[4].is_pending else ''  }
-    - "other_cases_pending_no_2": ${ True if not other_cases[4].is_pending else '' }
+    - "other_cases_people_1": ${ other_cases[3].name.text if has_other_cases == "Yes" and other_cases.number() > 3 else "" }
+    - "other_cases_state_county_1": ${ other_cases[3].county + ", " + other_cases[3].state if has_other_cases == "Yes" and other_cases.number() > 3 else "" }
+    - "other_cases_year_1": ${ other_cases[3].year if has_other_cases == "Yes" and other_cases.number() > 3 else "" }
+    - "other_cases_case_number_1": ${ other_cases[3].case_number if has_other_cases == "Yes" and other_cases.number() > 3 else "" }
+    - "other_cases_pending_yes_1": ${ True if has_other_cases == "Yes" and other_cases.number() > 3 and other_cases[3].is_pending else '' }
+    - "other_cases_pending_no_1": ${ True if has_other_cases == "Yes" and other_cases.number() > 3 and not other_cases[3].is_pending else '' }
 
-    - "other_cases_case_number_3": ${ other_cases[5].case_number }
-    - "other_cases_pending_yes_3": ${ True if other_cases[5].is_pending else ''  }
-    - "other_cases_pending_no_3": ${ True if not other_cases[5].is_pending else '' }
+    - "other_cases_people_2": ${ other_cases[4].name.text if has_other_cases == "Yes" and other_cases.number() > 4 else "" }
+    - "other_cases_state_county_2": ${ other_cases[4].county + ", " + other_cases[4].state if has_other_cases == "Yes" and other_cases.number() > 4 else "" }
+    - "other_cases_year_2": ${ other_cases[4].year if has_other_cases == "Yes" and other_cases.number() > 4 else "" }
+    - "other_cases_case_number_2": ${ other_cases[4].case_number if has_other_cases == "Yes" and other_cases.number() > 4 else "" }
+    - "other_cases_pending_yes_2": ${ True if has_other_cases == "Yes" and other_cases.number() > 4 and other_cases[4].is_pending else '' }
+    - "other_cases_pending_no_2": ${ True if has_other_cases == "Yes" and other_cases.number() > 4 and not other_cases[4].is_pending else '' }
 
-    - "other_cases_case_number_4": ${ other_cases[6].case_number }
-    - "other_cases_pending_yes_4": ${ True if other_cases[6].is_pending else ''  }
-    - "other_cases_pending_no_4": ${ True if not other_cases[6].is_pending else '' }
+    - "other_cases_people_3": ${ other_cases[5].name.text if has_other_cases == "Yes" and other_cases.number() > 5 else "" }
+    - "other_cases_state_county_3": ${ other_cases[5].county + ", " + other_cases[5].state if has_other_cases == "Yes" and other_cases.number() > 5 else "" }
+    - "other_cases_year_3": ${ other_cases[5].year if has_other_cases == "Yes" and other_cases.number() > 5 else "" }
+    - "other_cases_case_number_3": ${ other_cases[5].case_number if has_other_cases == "Yes" and other_cases.number() > 5 else "" }
+    - "other_cases_pending_yes_3": ${ True if has_other_cases == "Yes" and other_cases.number() > 5 and other_cases[5].is_pending else '' }
+    - "other_cases_pending_no_3": ${ True if has_other_cases == "Yes" and other_cases.number() > 5 and not other_cases[5].is_pending else '' }
 
-    - "other_cases_case_number_5": ${ other_cases[7].case_number }
-    - "other_cases_pending_yes_5": ${ True if other_cases[7].is_pending else ''  }
-    - "other_cases_pending_no_5": ${ True if not other_cases[7].is_pending else '' }
+    - "other_cases_people_4": ${ other_cases[6].name.text if has_other_cases == "Yes" and other_cases.number() > 6 else "" }
+    - "other_cases_state_county_4": ${ other_cases[6].county + ", " + other_cases[6].state if has_other_cases == "Yes" and other_cases.number() > 6 else "" }
+    - "other_cases_year_4": ${ other_cases[6].year if has_other_cases == "Yes" and other_cases.number() > 6 else "" }
+    - "other_cases_case_number_4": ${ other_cases[6].case_number if has_other_cases == "Yes" and other_cases.number() > 6 else "" }
+    - "other_cases_pending_yes_4": ${ True if has_other_cases == "Yes" and other_cases.number() > 6 and other_cases[6].is_pending else '' }
+    - "other_cases_pending_no_4": ${ True if has_other_cases == "Yes" and other_cases.number() > 6 and not other_cases[6].is_pending else '' }
 
-    - "other_cases_case_number_6": ${ other_cases[8].case_number }
-    - "other_cases_pending_yes_6": ${ True if other_cases[8].is_pending else ''  }
-    - "other_cases_pending_no_6": ${ True if not other_cases[8].is_pending else '' }
-      
+    - "other_cases_people_5": ${ other_cases[7].name.text if has_other_cases == "Yes" and other_cases.number() > 7 else "" }
+    - "other_cases_state_county_5": ${ other_cases[7].county + ", " + other_cases[7].state if has_other_cases == "Yes" and other_cases.number() > 7 else "" }
+    - "other_cases_year_5": ${ other_cases[7].year if has_other_cases == "Yes" and other_cases.number() > 7 else "" }
+    - "other_cases_case_number_5": ${ other_cases[7].case_number if has_other_cases == "Yes" and other_cases.number() > 7 else "" }
+    - "other_cases_pending_yes_5": ${ True if has_other_cases == "Yes" and other_cases.number() > 7 and other_cases[7].is_pending else '' }
+    - "other_cases_pending_no_5": ${ True if has_other_cases == "Yes" and other_cases.number() > 7 and not other_cases[7].is_pending else '' }
+
+    - "other_cases_people_6": ${ other_cases[8].name.text if has_other_cases == "Yes" and other_cases.number() > 8 else "" }
+    - "other_cases_state_county_6": ${ other_cases[8].county + ", " + other_cases[8].state if has_other_cases == "Yes" and other_cases.number() > 8 else "" }
+    - "other_cases_year_6": ${ other_cases[8].year if has_other_cases == "Yes" and other_cases.number() > 8 else "" }
+    - "other_cases_case_number_6": ${ other_cases[8].case_number if has_other_cases == "Yes" and other_cases.number() > 8 else "" }
+    - "other_cases_pending_yes_6": ${ True if has_other_cases == "Yes" and other_cases.number() > 8 and other_cases[8].is_pending else '' }
+    - "other_cases_pending_no_6": ${ True if has_other_cases == "Yes" and other_cases.number() > 8 and not other_cases[8].is_pending else '' }      
 ---
 attachment:
   variable name: affidavit_pt_supervisor[i]
@@ -6218,54 +6218,56 @@ attachment:
       # page 5
     
     - "care_and_possession_of_children": ${ minor_kids_with_respondent } 
-    - "shared_kids_1_name": ${ shared_kids[0].name_full() if  minor_kids_with_respondent else '' }
-    - "shared_kids_1_age": ${ shared_kids[0].age_in_years() if minor_kids_with_respondent else '' }
-    - "shared_kids_1_state": ${ shared_kids[0].address.state if minor_kids_with_respondent else '' }
-    - "shared_kids_1_pet_par": ${ True if minor_kids_with_respondent and shared_kids[0].pet_parentage == True else "" }
-    - "shared_kids_1_res_par": ${ True if minor_kids_with_respondent and shared_kids[0].res_parentage == True else "" }
-    - "shared_kids_1_idk_par": ${ True if minor_kids_with_respondent and (shared_kids[0].pet_parentage == None and shared_kids[0].res_parentage == None) else "" }
-    - "shared_kids_1_include_yes": ${ shared_kids[0].protect if minor_kids_with_respondent else '' }
-    - "shared_kids_1_include_no": ${ True if minor_kids_with_respondent and shared_kids[0].protect == False else '' }
-    - "shared_kids_2_name": ${ shared_kids[1].name_full() if  minor_kids_with_respondent else '' }
-    - "shared_kids_2_age": ${ shared_kids[1].age_in_years() if minor_kids_with_respondent else '' }
-    - "shared_kids_2_state": ${ shared_kids[1].address.state if minor_kids_with_respondent else '' }
-    - "shared_kids_2_pet_par": ${ True if minor_kids_with_respondent and shared_kids[1].pet_parentage == True else "" }
-    - "shared_kids_2_res_par": ${ True if minor_kids_with_respondent and shared_kids[1].res_parentage == False else "" }
-    - "shared_kids_2_idk_par": ${ True if minor_kids_with_respondent and (shared_kids[1].pet_parentage == None and shared_kids[1].res_parentage == None) else "" }
-    - "shared_kids_2_include_yes": ${ shared_kids[1].protect if minor_kids_with_respondent else '' }
-    - "shared_kids_2_include_no": ${ True if minor_kids_with_respondent and shared_kids[1].protect == False else '' }
-    - "shared_kids_3_name": ${ shared_kids[2].name_full() if  minor_kids_with_respondent else '' }
-    - "shared_kids_3_age": ${ shared_kids[2].age_in_years() if minor_kids_with_respondent else '' }
-    - "shared_kids_3_state": ${ shared_kids[2].address.state if minor_kids_with_respondent else '' }
-    - "shared_kids_3_pet_par": ${ True if minor_kids_with_respondent and shared_kids[2].pet_parentage == True else "" }
-    - "shared_kids_3_res_par": ${ True if minor_kids_with_respondent and shared_kids[2].res_parentage == False else "" }
-    - "shared_kids_3_idk_par": ${ True if minor_kids_with_respondent and (shared_kids[2].pet_parentage == None and shared_kids[2].res_parentage == None) else "" }
-    - "shared_kids_3_include_yes": ${ shared_kids[2].protect if minor_kids_with_respondent else '' }
-    - "shared_kids_3_include_no": ${ True if minor_kids_with_respondent and shared_kids[2].protect == False else '' }
-    - "shared_kids_4_name": ${ shared_kids[3].name_full() if  minor_kids_with_respondent else '' }
-    - "shared_kids_4_age": ${ shared_kids[3].age_in_years() if minor_kids_with_respondent else '' }
-    - "shared_kids_4_state": ${ shared_kids[3].address.state if minor_kids_with_respondent else '' }
-    - "shared_kids_4_pet_par": ${ True if minor_kids_with_respondent and shared_kids[3].pet_parentage == True else "" }
-    - "shared_kids_4_res_par": ${ True if minor_kids_with_respondent and shared_kids[3].res_parentage == False else "" }
-    - "shared_kids_4_idk_par": ${ True if minor_kids_with_respondent and (shared_kids[3].pet_parentage == None and shared_kids[3].res_parentage == None) else "" }
-    - "shared_kids_4_include_yes": ${ shared_kids[3].protect if minor_kids_with_respondent else '' }
-    - "shared_kids_4_include_no": ${ True if minor_kids_with_respondent and shared_kids[3].protect == False else '' }
-    - "shared_kids_5_name": ${ shared_kids[4].name_full() if  minor_kids_with_respondent else '' }
-    - "shared_kids_5_age": ${ shared_kids[4].age_in_years() if minor_kids_with_respondent else '' }
-    - "shared_kids_5_state": ${ shared_kids[4].address.state if minor_kids_with_respondent else '' }
-    - "shared_kids_5_pet_par": ${ True if minor_kids_with_respondent and shared_kids[4].pet_parentage == True else "" }
-    - "shared_kids_5_res_par": ${ True if minor_kids_with_respondent and shared_kids[4].res_parentage == False else "" }
-    - "shared_kids_5_idk_par": ${ True if minor_kids_with_respondent and (shared_kids[4].pet_parentage == None and shared_kids[4].res_parentage == None) else "" }
-    - "shared_kids_5_include_yes": ${ shared_kids[4].protect if minor_kids_with_respondent else '' }
-    - "shared_kids_5_include_no": ${ True if minor_kids_with_respondent and shared_kids[4].protect == False else '' }
-    - "shared_kids_6_name": ${ shared_kids[5].name_full() if  minor_kids_with_respondent else '' }
-    - "shared_kids_6_age": ${ shared_kids[5].age_in_years() if minor_kids_with_respondent else '' }
-    - "shared_kids_6_state": ${ shared_kids[5].address.state if minor_kids_with_respondent else '' }
-    - "shared_kids_6_pet_par": ${ True if minor_kids_with_respondent and shared_kids[5].pet_parentage == True else "" }
-    - "shared_kids_6_res_par": ${ True if minor_kids_with_respondent and shared_kids[5].res_parentage == False else "" }
-    - "shared_kids_6_idk_par": ${ True if minor_kids_with_respondent and (shared_kids[5].pet_parentage == None and shared_kids[5].res_parentage == None) else "" }
-    - "shared_kids_6_include_yes": ${ shared_kids[5].protect if minor_kids_with_respondent else '' }
-    - "shared_kids_6_include_no": ${ True if minor_kids_with_respondent and shared_kids[5].protect == False else '' }
+
+    - "shared_kids_1_name": ${ shared_kids[0].name_full() if minor_kids_with_respondent == True and shared_kids.number() > 0 and protect_shared_kids == True else '' }
+    - "shared_kids_1_age": ${ shared_kids[0].age_in_years() if minor_kids_with_respondent == True and shared_kids.number() > 0 and protect_shared_kids == True else '' }
+    - "shared_kids_1_state": ${ shared_kids[0].address.state if minor_kids_with_respondent == True and shared_kids.number() > 0 and protect_shared_kids == True else '' }
+    - "shared_kids_1_pet_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 0 and protect_shared_kids == True and shared_kids[0].pet_parentage == True else "" }
+    - "shared_kids_1_res_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 0 and protect_shared_kids == True and shared_kids[0].res_parentage == True else "" }
+    - "shared_kids_1_idk_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 0 and protect_shared_kids == True and (shared_kids[0].pet_parentage == None and shared_kids[0].res_parentage == None) else "" }
+    - "shared_kids_1_include_yes": ${ shared_kids[0].protect if minor_kids_with_respondent == True and shared_kids.number() > 0 and protect_shared_kids == True else '' }
+    - "shared_kids_1_include_no": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 0 and protect_shared_kids == True and shared_kids[0].protect == False else '' }
+    - "shared_kids_2_name": ${ shared_kids[1].name_full() if minor_kids_with_respondent == True and shared_kids.number() > 1 and protect_shared_kids == True else '' }
+    - "shared_kids_2_age": ${ shared_kids[1].age_in_years() if minor_kids_with_respondent == True and shared_kids.number() > 1 and protect_shared_kids == True else '' }
+    - "shared_kids_2_state": ${ shared_kids[1].address.state if minor_kids_with_respondent == True and shared_kids.number() > 1 and protect_shared_kids == True else '' }
+    - "shared_kids_2_pet_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 1 and protect_shared_kids == True and shared_kids[1].pet_parentage == True else "" }
+    - "shared_kids_2_res_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 1 and protect_shared_kids == True and shared_kids[1].res_parentage == True else "" }
+    - "shared_kids_2_idk_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 1 and protect_shared_kids == True and (shared_kids[1].pet_parentage == None and shared_kids[1].res_parentage == None) else "" }
+    - "shared_kids_2_include_yes": ${ shared_kids[1].protect if minor_kids_with_respondent == True and shared_kids.number() > 1 and protect_shared_kids == True else '' }
+    - "shared_kids_2_include_no": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 1 and protect_shared_kids == True and shared_kids[1].protect == False else '' }
+    - "shared_kids_3_name": ${ shared_kids[2].name_full() if minor_kids_with_respondent == True and shared_kids.number() > 2 and protect_shared_kids == True else '' }
+    - "shared_kids_3_age": ${ shared_kids[2].age_in_years() if minor_kids_with_respondent == True and shared_kids.number() > 2 and protect_shared_kids == True else '' }
+    - "shared_kids_3_state": ${ shared_kids[2].address.state if minor_kids_with_respondent == True and shared_kids.number() > 2 and protect_shared_kids == True else '' }
+    - "shared_kids_3_pet_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 2 and protect_shared_kids == True and shared_kids[2].pet_parentage == True else "" }
+    - "shared_kids_3_res_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 2 and protect_shared_kids == True and shared_kids[2].res_parentage == True else "" }
+    - "shared_kids_3_idk_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 2 and protect_shared_kids == True and (shared_kids[2].pet_parentage == None and shared_kids[2].res_parentage == None) else "" }
+    - "shared_kids_3_include_yes": ${ shared_kids[2].protect if minor_kids_with_respondent == True and shared_kids.number() > 2 and protect_shared_kids == True else '' }
+    - "shared_kids_3_include_no": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 2 and protect_shared_kids == True and shared_kids[2].protect == False else '' }
+    - "shared_kids_4_name": ${ shared_kids[3].name_full() if minor_kids_with_respondent == True and shared_kids.number() > 3 and protect_shared_kids == True else '' }
+    - "shared_kids_4_age": ${ shared_kids[3].age_in_years() if minor_kids_with_respondent == True and shared_kids.number() > 3 and protect_shared_kids == True else '' }
+    - "shared_kids_4_state": ${ shared_kids[3].address.state if minor_kids_with_respondent == True and shared_kids.number() > 3 and protect_shared_kids == True else '' }
+    - "shared_kids_4_pet_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 3 and protect_shared_kids == True and shared_kids[3].pet_parentage == True else "" }
+    - "shared_kids_4_res_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 3 and protect_shared_kids == True and shared_kids[3].res_parentage == True else "" }
+    - "shared_kids_4_idk_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 3 and protect_shared_kids == True and (shared_kids[3].pet_parentage == None and shared_kids[3].res_parentage == None) else "" }
+    - "shared_kids_4_include_yes": ${ shared_kids[3].protect if minor_kids_with_respondent == True and shared_kids.number() > 3 and protect_shared_kids == True else '' }
+    - "shared_kids_4_include_no": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 3 and protect_shared_kids == True and shared_kids[3].protect == False else '' }
+    - "shared_kids_5_name": ${ shared_kids[4].name_full() if minor_kids_with_respondent == True and shared_kids.number() > 4 and protect_shared_kids == True else '' }
+    - "shared_kids_5_age": ${ shared_kids[4].age_in_years() if minor_kids_with_respondent == True and shared_kids.number() > 4 and protect_shared_kids == True else '' }
+    - "shared_kids_5_state": ${ shared_kids[4].address.state if minor_kids_with_respondent == True and shared_kids.number() > 4 and protect_shared_kids == True else '' }
+    - "shared_kids_5_pet_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 4 and protect_shared_kids == True and shared_kids[4].pet_parentage == True else "" }
+    - "shared_kids_5_res_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 4 and protect_shared_kids == True and shared_kids[4].res_parentage == True else "" }
+    - "shared_kids_5_idk_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 4 and protect_shared_kids == True and (shared_kids[4].pet_parentage == None and shared_kids[4].res_parentage == None) else "" }
+    - "shared_kids_5_include_yes": ${ shared_kids[4].protect if minor_kids_with_respondent == True and shared_kids.number() > 4 and protect_shared_kids == True else '' }
+    - "shared_kids_5_include_no": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 4 and protect_shared_kids == True and shared_kids[4].protect == False else '' }
+    - "shared_kids_6_name": ${ shared_kids[5].name_full() if minor_kids_with_respondent == True and shared_kids.number() > 5 and protect_shared_kids == True else '' }
+    - "shared_kids_6_age": ${ shared_kids[5].age_in_years() if minor_kids_with_respondent == True and shared_kids.number() > 5 and protect_shared_kids == True else '' }
+    - "shared_kids_6_state": ${ shared_kids[5].address.state if minor_kids_with_respondent == True and shared_kids.number() > 5 and protect_shared_kids == True else '' }
+    - "shared_kids_6_pet_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 5 and protect_shared_kids == True and shared_kids[5].pet_parentage == True else "" }
+    - "shared_kids_6_res_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 5 and protect_shared_kids == True and shared_kids[5].res_parentage == True else "" }
+    - "shared_kids_6_idk_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 5 and protect_shared_kids == True and (shared_kids[5].pet_parentage == None and shared_kids[5].res_parentage == None) else "" }
+    - "shared_kids_6_include_yes": ${ shared_kids[5].protect if minor_kids_with_respondent == True and shared_kids.number() > 5 and protect_shared_kids == True else '' }
+    - "shared_kids_6_include_no": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 5 and protect_shared_kids == True and shared_kids[5].protect == False else '' }
+      
     - "jurisdiction_over_children_cb": ${ True if any([children_live_in_il, children_removed_from_il, children_fled]) and minor_kids_with_respondent else "" }
     - "children_live_in_il": ${ True if children_live_in_il and minor_kids_with_respondent else '' }
     - "children_removed_from_il": ${ True if children_removed_from_il and minor_kids_with_respondent else '' }
@@ -7103,54 +7105,56 @@ attachment:
     
     - "care_and_possession_of_children": ${ minor_kids_with_respondent } 
     - "minor_kids_with_respondent": ${ minor_kids_with_respondent }
-    - "shared_kids_1_name": ${ shared_kids[0].name_full() if  minor_kids_with_respondent else '' }
-    - "shared_kids_1_age": ${ shared_kids[0].age_in_years() if minor_kids_with_respondent else '' }
-    - "shared_kids_1_state": ${ shared_kids[0].address.state if minor_kids_with_respondent else '' }
-    - "shared_kids_1_pet_par": ${ True if minor_kids_with_respondent and shared_kids[0].pet_parentage == True else "" }
-    - "shared_kids_1_res_par": ${ True if minor_kids_with_respondent and shared_kids[0].res_parentage == True else "" }
-    - "shared_kids_1_idk_par": ${ True if minor_kids_with_respondent and (shared_kids[0].pet_parentage == None and shared_kids[0].res_parentage == None) else "" }
-    - "shared_kids_1_include_yes": ${ shared_kids[0].protect if minor_kids_with_respondent else '' }
-    - "shared_kids_1_include_no": ${ True if minor_kids_with_respondent and shared_kids[0].protect == False else '' }
-    - "shared_kids_2_name": ${ shared_kids[1].name_full() if  minor_kids_with_respondent else '' }
-    - "shared_kids_2_age": ${ shared_kids[1].age_in_years() if minor_kids_with_respondent else '' }
-    - "shared_kids_2_state": ${ shared_kids[1].address.state if minor_kids_with_respondent else '' }
-    - "shared_kids_2_pet_par": ${ True if minor_kids_with_respondent and shared_kids[1].pet_parentage == True else "" }
-    - "shared_kids_2_res_par": ${ True if minor_kids_with_respondent and shared_kids[1].res_parentage == False else "" }
-    - "shared_kids_2_idk_par": ${ True if minor_kids_with_respondent and (shared_kids[1].pet_parentage == None and shared_kids[1].res_parentage == None) else "" }
-    - "shared_kids_2_include_yes": ${ shared_kids[1].protect if minor_kids_with_respondent else '' }
-    - "shared_kids_2_include_no": ${ True if minor_kids_with_respondent and shared_kids[1].protect == False else '' }
-    - "shared_kids_3_name": ${ shared_kids[2].name_full() if  minor_kids_with_respondent else '' }
-    - "shared_kids_3_age": ${ shared_kids[2].age_in_years() if minor_kids_with_respondent else '' }
-    - "shared_kids_3_state": ${ shared_kids[2].address.state if minor_kids_with_respondent else '' }
-    - "shared_kids_3_pet_par": ${ True if minor_kids_with_respondent and shared_kids[2].pet_parentage == True else "" }
-    - "shared_kids_3_res_par": ${ True if minor_kids_with_respondent and shared_kids[2].res_parentage == False else "" }
-    - "shared_kids_3_idk_par": ${ True if minor_kids_with_respondent and (shared_kids[2].pet_parentage == None and shared_kids[2].res_parentage == None) else "" }
-    - "shared_kids_3_include_yes": ${ shared_kids[2].protect if minor_kids_with_respondent else '' }
-    - "shared_kids_3_include_no": ${ True if minor_kids_with_respondent and shared_kids[2].protect == False else '' }
-    - "shared_kids_4_name": ${ shared_kids[3].name_full() if  minor_kids_with_respondent else '' }
-    - "shared_kids_4_age": ${ shared_kids[3].age_in_years() if minor_kids_with_respondent else '' }
-    - "shared_kids_4_state": ${ shared_kids[3].address.state if minor_kids_with_respondent else '' }
-    - "shared_kids_4_pet_par": ${ True if minor_kids_with_respondent and shared_kids[3].pet_parentage == True else "" }
-    - "shared_kids_4_res_par": ${ True if minor_kids_with_respondent and shared_kids[3].res_parentage == False else "" }
-    - "shared_kids_4_idk_par": ${ True if minor_kids_with_respondent and (shared_kids[3].pet_parentage == None and shared_kids[3].res_parentage == None) else "" }
-    - "shared_kids_4_include_yes": ${ shared_kids[3].protect if minor_kids_with_respondent else '' }
-    - "shared_kids_4_include_no": ${ True if minor_kids_with_respondent and shared_kids[3].protect == False else '' }
-    - "shared_kids_5_name": ${ shared_kids[4].name_full() if  minor_kids_with_respondent else '' }
-    - "shared_kids_5_age": ${ shared_kids[4].age_in_years() if minor_kids_with_respondent else '' }
-    - "shared_kids_5_state": ${ shared_kids[4].address.state if minor_kids_with_respondent else '' }
-    - "shared_kids_5_pet_par": ${ True if minor_kids_with_respondent and shared_kids[4].pet_parentage == True else "" }
-    - "shared_kids_5_res_par": ${ True if minor_kids_with_respondent and shared_kids[4].res_parentage == False else "" }
-    - "shared_kids_5_idk_par": ${ True if minor_kids_with_respondent and (shared_kids[4].pet_parentage == None and shared_kids[4].res_parentage == None) else "" }
-    - "shared_kids_5_include_yes": ${ shared_kids[4].protect if minor_kids_with_respondent else '' }
-    - "shared_kids_5_include_no": ${ True if minor_kids_with_respondent and shared_kids[4].protect == False else '' }
-    - "shared_kids_6_name": ${ shared_kids[5].name_full() if  minor_kids_with_respondent else '' }
-    - "shared_kids_6_age": ${ shared_kids[5].age_in_years() if minor_kids_with_respondent else '' }
-    - "shared_kids_6_state": ${ shared_kids[5].address.state if minor_kids_with_respondent else '' }
-    - "shared_kids_6_pet_par": ${ True if minor_kids_with_respondent and shared_kids[5].pet_parentage == True else "" }
-    - "shared_kids_6_res_par": ${ True if minor_kids_with_respondent and shared_kids[5].res_parentage == False else "" }
-    - "shared_kids_6_idk_par": ${ True if minor_kids_with_respondent and (shared_kids[5].pet_parentage == None and shared_kids[5].res_parentage == None) else "" }
-    - "shared_kids_6_include_yes": ${ shared_kids[5].protect if minor_kids_with_respondent else '' }
-    - "shared_kids_6_include_no": ${ True if minor_kids_with_respondent and shared_kids[5].protect == False else '' }
+
+    - "shared_kids_1_name": ${ shared_kids[0].name_full() if minor_kids_with_respondent == True and shared_kids.number() > 0 and protect_shared_kids == True else '' }
+    - "shared_kids_1_age": ${ shared_kids[0].age_in_years() if minor_kids_with_respondent == True and shared_kids.number() > 0 and protect_shared_kids == True else '' }
+    - "shared_kids_1_state": ${ shared_kids[0].address.state if minor_kids_with_respondent == True and shared_kids.number() > 0 and protect_shared_kids == True else '' }
+    - "shared_kids_1_pet_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 0 and protect_shared_kids == True and shared_kids[0].pet_parentage == True else "" }
+    - "shared_kids_1_res_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 0 and protect_shared_kids == True and shared_kids[0].res_parentage == True else "" }
+    - "shared_kids_1_idk_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 0 and protect_shared_kids == True and (shared_kids[0].pet_parentage == None and shared_kids[0].res_parentage == None) else "" }
+    - "shared_kids_1_include_yes": ${ shared_kids[0].protect if minor_kids_with_respondent == True and shared_kids.number() > 0 and protect_shared_kids == True else '' }
+    - "shared_kids_1_include_no": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 0 and protect_shared_kids == True and shared_kids[0].protect == False else '' }
+    - "shared_kids_2_name": ${ shared_kids[1].name_full() if minor_kids_with_respondent == True and shared_kids.number() > 1 and protect_shared_kids == True else '' }
+    - "shared_kids_2_age": ${ shared_kids[1].age_in_years() if minor_kids_with_respondent == True and shared_kids.number() > 1 and protect_shared_kids == True else '' }
+    - "shared_kids_2_state": ${ shared_kids[1].address.state if minor_kids_with_respondent == True and shared_kids.number() > 1 and protect_shared_kids == True else '' }
+    - "shared_kids_2_pet_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 1 and protect_shared_kids == True and shared_kids[1].pet_parentage == True else "" }
+    - "shared_kids_2_res_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 1 and protect_shared_kids == True and shared_kids[1].res_parentage == True else "" }
+    - "shared_kids_2_idk_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 1 and protect_shared_kids == True and (shared_kids[1].pet_parentage == None and shared_kids[1].res_parentage == None) else "" }
+    - "shared_kids_2_include_yes": ${ shared_kids[1].protect if minor_kids_with_respondent == True and shared_kids.number() > 1 and protect_shared_kids == True else '' }
+    - "shared_kids_2_include_no": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 1 and protect_shared_kids == True and shared_kids[1].protect == False else '' }
+    - "shared_kids_3_name": ${ shared_kids[2].name_full() if minor_kids_with_respondent == True and shared_kids.number() > 2 and protect_shared_kids == True else '' }
+    - "shared_kids_3_age": ${ shared_kids[2].age_in_years() if minor_kids_with_respondent == True and shared_kids.number() > 2 and protect_shared_kids == True else '' }
+    - "shared_kids_3_state": ${ shared_kids[2].address.state if minor_kids_with_respondent == True and shared_kids.number() > 2 and protect_shared_kids == True else '' }
+    - "shared_kids_3_pet_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 2 and protect_shared_kids == True and shared_kids[2].pet_parentage == True else "" }
+    - "shared_kids_3_res_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 2 and protect_shared_kids == True and shared_kids[2].res_parentage == True else "" }
+    - "shared_kids_3_idk_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 2 and protect_shared_kids == True and (shared_kids[2].pet_parentage == None and shared_kids[2].res_parentage == None) else "" }
+    - "shared_kids_3_include_yes": ${ shared_kids[2].protect if minor_kids_with_respondent == True and shared_kids.number() > 2 and protect_shared_kids == True else '' }
+    - "shared_kids_3_include_no": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 2 and protect_shared_kids == True and shared_kids[2].protect == False else '' }
+    - "shared_kids_4_name": ${ shared_kids[3].name_full() if minor_kids_with_respondent == True and shared_kids.number() > 3 and protect_shared_kids == True else '' }
+    - "shared_kids_4_age": ${ shared_kids[3].age_in_years() if minor_kids_with_respondent == True and shared_kids.number() > 3 and protect_shared_kids == True else '' }
+    - "shared_kids_4_state": ${ shared_kids[3].address.state if minor_kids_with_respondent == True and shared_kids.number() > 3 and protect_shared_kids == True else '' }
+    - "shared_kids_4_pet_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 3 and protect_shared_kids == True and shared_kids[3].pet_parentage == True else "" }
+    - "shared_kids_4_res_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 3 and protect_shared_kids == True and shared_kids[3].res_parentage == True else "" }
+    - "shared_kids_4_idk_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 3 and protect_shared_kids == True and (shared_kids[3].pet_parentage == None and shared_kids[3].res_parentage == None) else "" }
+    - "shared_kids_4_include_yes": ${ shared_kids[3].protect if minor_kids_with_respondent == True and shared_kids.number() > 3 and protect_shared_kids == True else '' }
+    - "shared_kids_4_include_no": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 3 and protect_shared_kids == True and shared_kids[3].protect == False else '' }
+    - "shared_kids_5_name": ${ shared_kids[4].name_full() if minor_kids_with_respondent == True and shared_kids.number() > 4 and protect_shared_kids == True else '' }
+    - "shared_kids_5_age": ${ shared_kids[4].age_in_years() if minor_kids_with_respondent == True and shared_kids.number() > 4 and protect_shared_kids == True else '' }
+    - "shared_kids_5_state": ${ shared_kids[4].address.state if minor_kids_with_respondent == True and shared_kids.number() > 4 and protect_shared_kids == True else '' }
+    - "shared_kids_5_pet_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 4 and protect_shared_kids == True and shared_kids[4].pet_parentage == True else "" }
+    - "shared_kids_5_res_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 4 and protect_shared_kids == True and shared_kids[4].res_parentage == True else "" }
+    - "shared_kids_5_idk_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 4 and protect_shared_kids == True and (shared_kids[4].pet_parentage == None and shared_kids[4].res_parentage == None) else "" }
+    - "shared_kids_5_include_yes": ${ shared_kids[4].protect if minor_kids_with_respondent == True and shared_kids.number() > 4 and protect_shared_kids == True else '' }
+    - "shared_kids_5_include_no": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 4 and protect_shared_kids == True and shared_kids[4].protect == False else '' }
+    - "shared_kids_6_name": ${ shared_kids[5].name_full() if minor_kids_with_respondent == True and shared_kids.number() > 5 and protect_shared_kids == True else '' }
+    - "shared_kids_6_age": ${ shared_kids[5].age_in_years() if minor_kids_with_respondent == True and shared_kids.number() > 5 and protect_shared_kids == True else '' }
+    - "shared_kids_6_state": ${ shared_kids[5].address.state if minor_kids_with_respondent == True and shared_kids.number() > 5 and protect_shared_kids == True else '' }
+    - "shared_kids_6_pet_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 5 and protect_shared_kids == True and shared_kids[5].pet_parentage == True else "" }
+    - "shared_kids_6_res_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 5 and protect_shared_kids == True and shared_kids[5].res_parentage == True else "" }
+    - "shared_kids_6_idk_par": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 5 and protect_shared_kids == True and (shared_kids[5].pet_parentage == None and shared_kids[5].res_parentage == None) else "" }
+    - "shared_kids_6_include_yes": ${ shared_kids[5].protect if minor_kids_with_respondent == True and shared_kids.number() > 5 and protect_shared_kids == True else '' }
+    - "shared_kids_6_include_no": ${ True if minor_kids_with_respondent == True and shared_kids.number() > 5 and protect_shared_kids == True and shared_kids[5].protect == False else '' }
+
     - "jurisdiction_over_children_cb": ${ True if any([children_live_in_il, children_removed_from_il, children_fled]) and minor_kids_with_respondent else "" }
     - "children_live_in_il": ${ True if children_live_in_il and minor_kids_with_respondent else '' }
     - "children_removed_from_il": ${ True if children_removed_from_il and minor_kids_with_respondent else '' }
