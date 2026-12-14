@@ -753,22 +753,41 @@ review:
     show if: (parenting_time == "restrict" or parenting_time == "grant") and ((pt_supervised and pt_supervisor_type == "person") or not pt_supervised) and pt_location_identified
   - Edit: pt_transportation
     button: |
-      **Who will take the children to and from parenting time?**
+      **Who will take the children to parenting time?**
       % if pt_transportation == "petitioner":
-      I will provide transportation.
+      I will provide transportation **to** parenting time.
       % elif pt_transportation == "respondent":
-      ${other_parties[0].name_full()} will provide transportation.
+      ${other_parties[0].name_full()} will provide transportation **to** parenting time.
       % elif pt_transportation == "other":
-      Someone else will provide transportation.
+      Someone else will provide transportation **to** parenting time.
       % else:
       I will figure this out later.
       % endif
     show if: (parenting_time == "restrict" or parenting_time == "grant")
   - Edit: pt_transportation_person.name.first
     button: |
-      **Person who will provide transportation to and from parenting time:**
+      **Person who will provide transportation **to** parenting time:**
       ${ pt_transportation_person.name_full() }
     show if: (parenting_time == "restrict" or parenting_time == "grant") and pt_transportation == "other"
+  - Edit: pt_transportation_end
+    button: |
+      **Who will take the children from parenting time?**
+      % if pt_transportation_end == "petitioner":
+      I will provide transportation **from** parenting time.
+      % elif pt_transportation_end == "respondent":
+      ${other_parties[0].name_full()} will provide transportation **from** parenting time.
+      % elif pt_transportation_end == "other":
+      Someone else will provide transportation **from** parenting time.
+      % else:
+      I will figure this out later.
+      % endif
+    show if: (parenting_time == "restrict" or parenting_time == "grant")
+  - Edit: pt_transportation_end_person.name.first
+    button: |
+      **Person who will provide transportation **from** parenting time:**
+      ${ pt_transportation_end_person.name_full() }
+    show if: (parenting_time == "restrict" or parenting_time == "grant") and pt_transportation_end == "other"
+
   - Edit: pt_separate_pickup_location
     button: |
       **Is there a pickup location for parenting time?**
@@ -1183,12 +1202,7 @@ review:
       % if misc_remedies_text == "":
       Nothing
       % else:
-      ${ misc_remedies_text }[NEWLINE][NEWLINE]**Because:**
-      % endif
-      % if misc_remedies_because_text == "":
-      No reasons entered
-      % else:
-      ${ misc_remedies_because_text }
+      ${ misc_remedies_text }
       % endif
 
   # section: respondent
@@ -2846,22 +2860,41 @@ review:
     show if: (parenting_time == "restrict" or parenting_time == "grant") and ((pt_supervised and pt_supervisor_type == "person") or not pt_supervised) and pt_location_identified
   - Edit: pt_transportation
     button: |
-      **Who will take the children to and from parenting time?**
+      **Who will take the children to parenting time?**
       % if pt_transportation == "petitioner":
-      I will provide transportation.
+      I will provide transportation **to** parenting time.
       % elif pt_transportation == "respondent":
-      ${other_parties[0].name_full()} will provide transportation.
+      ${other_parties[0].name_full()} will provide transportation **to** parenting time.
       % elif pt_transportation == "other":
-      Someone else will provide transportation.
+      Someone else will provide transportation **to** parenting time.
       % else:
       I will figure this out later.
       % endif
     show if: (parenting_time == "restrict" or parenting_time == "grant")
   - Edit: pt_transportation_person.name.first
     button: |
-      **Person who will provide transportation to and from parenting time:**
+      **Person who will provide transportation **to** parenting time:**
       ${ pt_transportation_person.name_full() }
     show if: (parenting_time == "restrict" or parenting_time == "grant") and pt_transportation == "other"
+  - Edit: pt_transportation_end
+    button: |
+      **Who will take the children from parenting time?**
+      % if pt_transportation_end == "petitioner":
+      I will provide transportation **from** parenting time.
+      % elif pt_transportation_end == "respondent":
+      ${other_parties[0].name_full()} will provide transportation **from** parenting time.
+      % elif pt_transportation_end == "other":
+      Someone else will provide transportation **from** parenting time.
+      % else:
+      I will figure this out later.
+      % endif
+    show if: (parenting_time == "restrict" or parenting_time == "grant")
+  - Edit: pt_transportation_end_person.name.first
+    button: |
+      **Person who will provide transportation **from** parenting time:**
+      ${ pt_transportation_end_person.name_full() }
+    show if: (parenting_time == "restrict" or parenting_time == "grant") and pt_transportation_end == "other"
+
   - Edit: pt_separate_pickup_location
     button: |
       **Is there a pickup location for parenting time?**
@@ -3288,12 +3321,7 @@ review:
       % if misc_remedies_text == "":
       Nothing
       % else:
-      ${ misc_remedies_text }[NEWLINE][NEWLINE]**Because:**
-      % endif
-      % if misc_remedies_because_text == "":
-      No reasons entered
-      % else:
-      ${ misc_remedies_because_text }
+      ${ misc_remedies_text }
       % endif
 
 ---
