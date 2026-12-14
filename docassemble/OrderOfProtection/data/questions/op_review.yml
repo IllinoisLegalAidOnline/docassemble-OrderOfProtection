@@ -44,7 +44,7 @@ review:
       % endif
   - Edit: relationship_bg
     button: |
-      **Protected party's relationship to person who caused abuse:**
+      **Abuser's relationship to the protected person:**
       
       % if relationship_bg == True:
       * Boyfriend, girlfriend, or romantic partner (including ex-)
@@ -85,7 +85,7 @@ review:
       % endif
       % if relationship_ma == True:
       % if relationship_ofm == True:
-      * Other family member
+      * Other type of family member
       % endif
       % endif
       % if relationship_cs == True:
@@ -121,7 +121,7 @@ review:
       % endif
       % if relationship_bl == True:
       % if relationship_ofb == True:
-      * Other family member
+      * Other type of family member
       % endif
       % endif
       % if relationship_bk == True:
@@ -753,7 +753,7 @@ review:
     show if: (parenting_time == "restrict" or parenting_time == "grant") and ((pt_supervised and pt_supervisor_type == "person") or not pt_supervised) and pt_location_identified
   - Edit: pt_transportation
     button: |
-      **Who will take the children to parenting time?**
+      **Who will drop off the children at parenting time?**
       % if pt_transportation == "petitioner":
       I will provide transportation **to** parenting time.
       % elif pt_transportation == "respondent":
@@ -771,7 +771,7 @@ review:
     show if: (parenting_time == "restrict" or parenting_time == "grant") and pt_transportation == "other"
   - Edit: pt_transportation_end
     button: |
-      **Who will take the children from parenting time?**
+      **Who will pick up the children from parenting time?**
       % if pt_transportation_end == "petitioner":
       I will provide transportation **from** parenting time.
       % elif pt_transportation_end == "respondent":
@@ -1139,15 +1139,15 @@ review:
       * I want a **search warrant** to be issued so law enforcement can search ${other_parties[0].name_full()}'s property and seize fierarms.
       % endif
     show if: firearms_threat
-  - Edit: intimate_partner
+  - Edit: credible_threat
     button: |
-      **Is ${other_parties[0].name_full()} a current or former intimate partner?**
-      % if intimate_partner == "Yes":
+      **Is ${other_parties[0].name_full()} a threat to the safety of the people you want to protect?**
+      % if credible_threat == "Yes":
       Yes
-      % elif intimate_partner == "No":
+      % elif credible_threat == "No":
       No
       % else:
-      Does not apply
+      I don't know.
       % endif
     show if: firearms_threat and firearms_relief['surrender']
   - Edit: warrant_reasons
@@ -1196,6 +1196,20 @@ review:
       ${ word(yesno(firearms_eop_notice))}
     show if: firearms_threat and (firearms_relief['surrender'] or firearms_relief['warrant'])
     
+  - Edit: remove_digital
+    button: |
+      **What harassing materials or tracking information should ${other_parties[0].name_full()} be ordered to remove?**
+
+      % if remove_digital["files"] == False and remove_digital["tracking"] == False:
+      None requested
+      $ else:
+      % if remove_digital["files"]:
+      * Harassing statements or materials
+      % endif
+      % if remove_digital["tracking"]:
+      * Tracking and monitoring information
+      % endif
+      % endif
   - Edit: misc_remedies_text
     button: |
       **What else do you want the court to order ${other_parties[0].name_full()} to do or to stop doing?**
@@ -1205,6 +1219,7 @@ review:
       ${ misc_remedies_text }
       % endif
 
+      
   # section: respondent
   - note: |
       <h4>About the person who caused abuse</h4>
@@ -2113,7 +2128,7 @@ review:
       % endif
   - Edit: relationship_bg
     button: |
-      **Protected party's relationship to person who caused abuse:**
+      **Abuser's relationship to the protected person:**
       
       % if relationship_bg == True:
       * Boyfriend, girlfriend, or romantic partner (including ex-)
@@ -2154,7 +2169,7 @@ review:
       % endif
       % if relationship_ma == True:
       % if relationship_ofm == True:
-      * Other family member
+      * Other type of family member
       % endif
       % endif
       % if relationship_cs == True:
@@ -2190,7 +2205,7 @@ review:
       % endif
       % if relationship_bl == True:
       % if relationship_ofb == True:
-      * Other family member
+      * Other type of family member
       % endif
       % endif
       % if relationship_bk == True:
@@ -2860,7 +2875,7 @@ review:
     show if: (parenting_time == "restrict" or parenting_time == "grant") and ((pt_supervised and pt_supervisor_type == "person") or not pt_supervised) and pt_location_identified
   - Edit: pt_transportation
     button: |
-      **Who will take the children to parenting time?**
+      **Who will drop off the children at parenting time?**
       % if pt_transportation == "petitioner":
       I will provide transportation **to** parenting time.
       % elif pt_transportation == "respondent":
@@ -2878,7 +2893,7 @@ review:
     show if: (parenting_time == "restrict" or parenting_time == "grant") and pt_transportation == "other"
   - Edit: pt_transportation_end
     button: |
-      **Who will take the children from parenting time?**
+      **Who will pick up the children from parenting time?**
       % if pt_transportation_end == "petitioner":
       I will provide transportation **from** parenting time.
       % elif pt_transportation_end == "respondent":
@@ -3258,15 +3273,15 @@ review:
       * I want a **search warrant** to be issued so law enforcement can search ${other_parties[0].name_full()}'s property and seize fierarms.
       % endif
     show if: firearms_threat
-  - Edit: intimate_partner
+  - Edit: credible_threat
     button: |
-      **Is ${other_parties[0].name_full()} a current or former intimate partner?**
-      % if intimate_partner == "Yes":
+      **Is ${other_parties[0].name_full()} a threat to the safety of the people you want to protect?**
+      % if credible_threat == "Yes":
       Yes
-      % elif intimate_partner == "No":
+      % elif credible_threat == "No":
       No
       % else:
-      Does not apply
+      I don't know.
       % endif
     show if: firearms_threat and firearms_relief['surrender']
   - Edit: warrant_reasons
@@ -3314,7 +3329,21 @@ review:
       **Are you worried that ${other_parties[0].name_full()} might hurt you or the people you want to protect when they learn about the Order of Protection?**
       ${ word(yesno(firearms_eop_notice))}
     show if: firearms_threat and (firearms_relief['surrender'] or firearms_relief['warrant'])
-    
+
+  - Edit: remove_digital
+    button: |
+      **What harassing materials or tracking information should ${other_parties[0].name_full()} be ordered to remove?**
+
+      % if remove_digital["files"] == False and remove_digital["tracking"] == False:
+      None requested
+      $ else:
+      % if remove_digital["files"]:
+      * Harassing statements or materials
+      % endif
+      % if remove_digital["tracking"]:
+      * Tracking and monitoring information
+      % endif
+      % endif  
   - Edit: misc_remedies_text
     button: |
       **What else do you want the court to order ${other_parties[0].name_full()} to do or to stop doing?**

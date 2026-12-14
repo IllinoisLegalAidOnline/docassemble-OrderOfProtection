@@ -315,7 +315,7 @@ code: |
 
   if firearms_threat:
     if firearms_relief['surrender']:
-      intimate_partner
+      credible_threat
     if firearms_relief['warrant']:
       warrant_reasons
       warrant_location_list.gather()
@@ -677,15 +677,15 @@ subquestion: |
   
   You can check more than one. Use the current relationship where possible.
 fields:
-  - I am their boyfriend, girlfriend, or romantic partner (including ex-).: relationship_bg
+  - "I am their boyfriend, girlfriend, or romantic partner (including ex-).": relationship_bg
     datatype: yesnowide
   - We have children together and were never married.: relationship_cc
     datatype: yesnowide
   - We have or might have children together.: relationship_ac
     datatype: yesnowide
-  - We are related through a current or past marriage, such as a spouse, in-law, or step-sibling. **Click to see options.**: relationship_ma
+  - "We are related through a current or past marriage, such as a spouse, in-law, or step-sibling. **Click :circle-question: to learn more.**": relationship_ma
     help: |
-      Select this if you are a spouse, ex-spouse, in-law, step-child, step-brother, step-sister, step-sibling, or other family member of the person who caused the abuse.
+      Select this if the person who caused the abuse is your spouse, ex-spouse, in-law, step-child, step-brother, step-sister, step-sibling, or other type of family member.
     datatype: yesnowide
   - I am their spouse.: relationship_se
     datatype: yesno
@@ -696,39 +696,39 @@ fields:
   - I am their in-law.: relationship_il
     datatype: yesno
     show if: relationship_ma
-  - I am their step child.: relationship_sc
+  - They are my step child.: relationship_sc
     datatype: yesno
     show if: relationship_ma
-  - I am their step brother, step sister, or step sibling.: relationship_ss
+  - They are my step brother, step sister, or step sibling.: relationship_ss
     datatype: yesno
     show if: relationship_ma
-  - They are another family member.: relationship_ofm
+  - They are another type of family member.: relationship_ofm
     datatype: yesno
     show if: relationship_ma
   - We share or shared a living space.: relationship_cs
     datatype: yesnowide
     help: |
       Example: We share a common area like a kitchen. This would not apply if you just had apartments in the same building.
-  - We are related through blood, such as a child, parent, or sibling. **Click to see options.**: relationship_bl
+  - "We are related through blood, such as a child, parent, or sibling. **Click :circle-question: to learn more.**": relationship_bl
     datatype: yesnowide
     help: |
-      Select this if you are a child, parent, brother, sister, sibling, grandchild, grandparent, or other family member of the person who caused the abuse.
-  - I am their child.: relationship_ch
+      Select this if the person who caused the abuse is your child, parent, brother, sister, sibling, grandchild, grandparent, or other type of family member.
+  - They are my child.: relationship_ch
     datatype: yesno
     show if: relationship_bl
-  - I am their parent.: relationship_pa
+  - They are my parent.: relationship_pa
     datatype: yesno
     show if: relationship_bl
-  - I am their brother, sister, or sibling.: relationship_sb
+  - They are my brother, sister, or sibling.: relationship_sb
     datatype: yesno
     show if: relationship_bl
-  - I am their grandchild.: relationship_gc
+  - They are my grandchild.: relationship_gc
     datatype: yesno
     show if: relationship_bl
-  - I am their grandparent.: relationship_gp
+  - They are my grandparent.: relationship_gp
     datatype: yesno
     show if: relationship_bl
-  - They are another family member.: relationship_ofb
+  - They are another type of family member.: relationship_ofb
     datatype: yesno
     help: |
       Examples: Uncle, aunt, or cousin.
@@ -762,7 +762,7 @@ template: relationship_example
 subject: |
   **Can I see some examples?**
 content: |  
-  If you want an Order of Protection against your mother, select **Child** because you are the child of that person.
+  If you want an Order of Protection against your mother, select **Parent** because that person is your parent.
   
   If you want an Order of Protection against the father of your foster child, select **Family or household member of my foster child**.
 ---
@@ -1500,12 +1500,15 @@ fields:
       
       Examples of harassment include:
       
-      * Name calling or yelling
+      * Name-calling or yelling
       * Threatening to hurt you, other people, animals, or property
       * Constantly contacting you through phone calls, text messages, social media messages, or emails
       * Threating to commit suicide
-      * Sharing personal images without your permission
+      * Sharing personal images, including altered images, without your permission
       * Stalking or following you
+      * Using electronic means to track or monitor your location, movement, or activities
+      * Using electronically generated or altered content of you to pretend to be you
+      * Publishing your personally identifiable information
   - Physical abuse: no_physical
     datatype: yesnowide
     help: |
@@ -1667,7 +1670,7 @@ fields:
   - no label: residence_remedies
     datatype: radio
     choices:
-    - I want **exclusive possession** of the residence. This means ${other_parties[0].name_full()} should not be allowed to enter or stay there.: exclusive possession
+    - I want **exclusive possession** of the residence. This means ${other_parties[0].name_full()} should not be at or stay there.: exclusive possession
     - I want ${other_parties[0].name_full()} to **provide a different place** for me and the protected people to live because we share a residence.: provide alternate housing
     - None of the above: none
 
@@ -2835,7 +2838,7 @@ sets:
 question: |
   Taking children to and from parenting time
 fields:
-  - Who will provide transportation to take children to parenting time?: pt_transportation
+  - Who will drop off the children at parenting time?: pt_transportation
     datatype: radio
     choices:
       - I will provide transportation **to** parenting time.: petitioner
@@ -2867,7 +2870,7 @@ fields:
     show if:
       variable: pt_transportation
       is: "other"
-  - Who will provide transportation to pick up children from parenting time?: pt_transportation_end
+  - Who will pick up children from parenting time?: pt_transportation_end
     datatype: radio
     choices:
       - I will provide transportation **from** parenting time.: petitioner
@@ -3556,6 +3559,8 @@ question: |
   Do you want ${other_parties[0].name_full()} to pay temporary child support?
 subquestion: |
   **Note:** The court can order temporary child support only after ${other_parties[0].name_full()} has received written notice or attended the court hearing where this is decided.
+
+  Temporary support only lasts while the Order is in effect.
   
   **Important:** Even if the judge can't award temporary support at the first hearing, it is easier to ask for it now. Otherwise, you will have to amend your Petition later.
 fields:
@@ -3569,6 +3574,8 @@ subquestion: |
   Maintenance used to be called "spousal support" or "alimony."
   
   **Note:** The court can order temporary maintenance only after ${other_parties[0].name_full()} has received written notice or attended the court hearing where this is decided.
+
+  Temporary maintenance only lasts while the Order is in effect.
 
   **Important:** Even if the judge can't award temporary maintenance at the first hearing, it is easier to ask for it now. Otherwise, you will have to amend your Petition later.
 fields:
@@ -3726,7 +3733,7 @@ fields:
     datatype: checkboxes
     choices:
       - Yes, I want ${other_parties[0].name_full()} to **surrender firearms** to law enforcement.: surrender
-      - Yes, I want a **search warrant** to be issued so law enforcement can search ${other_parties[0].name_full()}'s property and seize fierarms.: warrant
+      - Yes, I want a **search warrant** to be issued so law enforcement can search ${other_parties[0].name_full()}'s property and seize firearms.: warrant
     none of the above: No, I do not want to ask for either of these.
 ---
 template: firearms_help
@@ -3742,18 +3749,18 @@ content: |
 
   The information pages are also included in the instructions you can download at the end of this program.
 ---
-id: intimate partner
+id: respondent is credible treat
 question: |
-  Is ${other_parties[0].name_full()} a current or former intimate partner?
+  Is ${other_parties[0].name_full()} a threat to the safety of the people you want to protect?
 subquestion: |
-  This means you were in a romantic relationship with them. This information may be part of the court's decision to order that ${other_parties[0].name_full()} surrender their guns.
+  This information may be part of the court's decision to order that ${other_parties[0].name_full()} not have or surrender their guns.
 fields:
-  - no label: intimate_partner
+  - no label: credible_threat
     datatype: radio
     choices:
       - Yes: Yes
       - No: No
-      - Does not apply: dna
+      - I don't know.: I don't know.
 ---
 id: remove firearms additional reasons
 question: |
@@ -3926,8 +3933,8 @@ subquestion: |
     <h6 class="alert-heading">What it means to sign your forms</h6>
     <p>By signing your <i>Petition for Order of Protection</i>, you are certifying that:</p>
     <p><ul>
-      <li>Everything on the forms is true and correct, or you have been informed or you believe it is true and correct, and</li>
-      <li>You understand that making a false statement on the form is perjury and has penalties provided by law.</li>
+      <li>The statements in the document are true and correct, or if any are based on information and belief, you believe they are true, and</li>
+      <li>You understand that knowingly making a false statement on the form is perjury and has penalties provided by law.</li>
     </ul></p>
   <p>See the <a href="https://www.ilga.gov/legislation/ilcs/documents/073500050k1-109.htm"><b>Illinois Code of Civil Procedure, 735 ILCS 5/1-109</b></a> for more information.</p>
   </div>
@@ -5236,7 +5243,6 @@ attachment:
         % endif
         % endif
     - "no_removal_school": ${ True if no_removal_school and minor_kids_with_respondent else '' }
-    - "confidential_schools__2": ${ True if (schools[0].hide or schools[1].hide) and stay_away_schools and minor_kids_with_respondent else False }
     - "temp_custody_cb": ${ True if temp_custody_of_children and minor_kids_with_respondent else '' }
     - "requests_temp_custody": ${ True if temp_custody_of_children and minor_kids_with_respondent else '' }
     - "parenting_time_cb": ${ True if parenting_time and minor_kids_with_respondent else '' }
@@ -5561,9 +5567,7 @@ attachment:
       
     - "firearms_cb": ${ True if firearms_threat else '' }
     - "firearms_surrender": ${ True if firearms_threat and firearms_relief['surrender'] else '' }
-    - "firearms_intimate_partner_cb": ${ True if firearms_threat and (intimate_partner == "Yes" or protect_shared_kids or protect_petitioner_kids) else '' }
-    - "firearms_not_intimate_partner_note": ${ "*See note*" if firearms_threat == True and (intimate_partner != "Yes" and protect_shared_kids == False and protect_petitioner_kids == False) else "" }      
-    - "firearms_not_intimate_partner": ${ "*Respondent poses a threat but is not an intimate partner of Petitioner or Petitioner's child.*" if firearms_threat == True and (intimate_partner != "Yes" and protect_shared_kids == False and protect_petitioner_kids == False) else "" }    
+    - "firearms_credible_threat_cb": ${ True if firearms_threat and credible_threat == "Yes" else '' }
     - "firearms_warrant": ${ True if firearms_threat == True and firearms_relief['warrant'] == True else '' }
     - "firearms_threat": ${ True if firearms_threat == True and warrant_reasons['threat'] == True else '' }
     - "firearms_has_guns": ${ True if firearms_threat == True and warrant_reasons['has_guns'] == True else '' }
