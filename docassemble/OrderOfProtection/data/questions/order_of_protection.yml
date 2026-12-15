@@ -49,6 +49,7 @@ objects:
   - jobs: ALAddressList.using(there_are_any=True)
   - schools: ALAddressList.using(there_are_any=True)
   - healthcare_providers: ALAddressList.using(there_are_any=True)
+  - confidential_locations: ALAddressList.using(there_are_any=True)
   - other_locations: ALAddressList.using(there_are_any=True)
   - other_caretaker: ALIndividual
   - return_children_other_person: ALIndividual
@@ -181,7 +182,6 @@ code: |
           schools[1].type
     confidential_schools
   
-  count_other_places
   if stay_away_healthcare:
     healthcare_providers[0].name
     if healthcare_providers[0].hide:
@@ -200,11 +200,6 @@ code: |
       if minor_kids_with_respondent or protect_petitioner_kids:
         if schools[2].hide:
           schools[2].type
-    elif other_location_1_is_healthcare:
-      healthcare_providers[2].name
-      if healthcare_providers[2].hide:
-        if minor_kids_with_respondent or protect_petitioner_kids:
-          healthcare_providers[2].kids_who_attend
     else:
       if hide_other_address_1:
         other_locations_hidden_description_1
@@ -218,16 +213,13 @@ code: |
         if minor_kids_with_respondent or protect_petitioner_kids:
           if schools[3].hide:
             schools[3].type
-      elif other_location_2_is_healthcare:
-        healthcare_providers[3].name
-        if healthcare_providers[3].hide:
-          if minor_kids_with_respondent or protect_petitioner_kids:
-            healthcare_providers[3].kids_who_attend
       else:
         if hide_other_address_2:
           other_locations_hidden_description_2
         else:
           other_locations[1].name
+
+  build_confidential_locations
   
   if same_school:
     if same_school_restrictions != "none":
@@ -1979,17 +1971,12 @@ subquestion: |
 fields:
   - Ask clerk to send a copy of the *Order* to confidential schools or daycares?: confidential_schools
     datatype: yesnoradio
-
 ---
 id: stay away healthcare question
 question: |
   Do you want ${other_parties[0].name_full()} to stay away from any healthcare providers while you or people you want to protect are there?
 subquestion: |
   The statewide Order of Protection forms have space for up to two healthcare providers.
-  % if max_other_places > 0:
-    
-  If you need to list more than two healthcare providers, you can add up to ${ nice_number(max_other_places)  } as "other places" you want ${other_parties[0].name_full()} to stay away from.
-  % endif
 
   **Note:** You can keep the name and address of these healthcare providers confidential.
 fields:
@@ -2028,7 +2015,7 @@ question: |
 subquestion: |
   So far you entered: ${ healthcare_providers[0].name }
 
-  **Note:** You can enter up to two healthcare providers that you want ${other_parties[0].name_full()} to stay away from. If you need to list more than two healthcare providers, you can add them as "other places" you want ${other_parties[0].name_full()} to stay away from.
+  **Note:** You can enter up to two healthcare providers that you want ${other_parties[0].name_full()} to stay away from.
 fields:
   - no label: stay_away_healthcare_2
     datatype: yesnoradio
@@ -2056,31 +2043,12 @@ fields:
   - Ask clerk to send a copy of the *Order* to confidential healthcare providers?: confidential_healthcare
     datatype: yesnoradio
 ---
-reconsider: True
-code: |
-  max_other_places = 2
-  
-  if minor_kids_with_respondent or protect_petitioner_kids:
-    if stay_away_schools:
-      if schools.number_gathered() == 3:
-        max_other_places = 1
-      elif schools.number_gathered() == 4:
-        max_other_places = 0
-
-  if stay_away_healthcare:
-    if healthcare_providers.number_gathered() == 3:
-      max_other_places -= max_other_places
-    elif healthcare_providers.number_gathered() == 4:
-      max_other_places -= max_other_places
-
-  count_other_places = True  
----
 id: stay away other location question
 question: |
   Do you want ${other_parties[0].name_full()} to stay away from other places while you are there?
 subquestion: |
-  The statewide Order of Protection forms have space for up to ${ max_other_places } other places.
-  % if stay_away_schools:
+  The statewide Order of Protection forms have space for up to two other places.
+  % if stay_away_schools and schools.number_gathered() == 2:
   
   **Note:** If you want to enter information about additional schools or daycares, select **Yes**.
   % endif
@@ -2088,9 +2056,6 @@ fields:
   - no label: stay_away_other
     datatype: yesnoradio
   - Is this place a school?: other_location_1_is_school
-    datatype: yesnoradio
-    show if: stay_away_other
-  - Is this place a healthcare provider?: other_location_1_is_healthcare
     datatype: yesnoradio
     show if: stay_away_other
 ---
@@ -2158,8 +2123,6 @@ question: |
 subquestion: |
   % if other_location_1_is_school:
   So far you entered: ${ schools[2].name }
-  % elif other_location_1_is_healthcare:
-  So far you entered: ${ healthcare_providers[2].name }
   % else:
   % if hide_other_address_1:
   So far you entered: ${ other_locations_hidden_description_1 }
@@ -2175,9 +2138,29 @@ fields:
   - Is this place a school?: other_location_2_is_school
     datatype: yesnoradio
     show if: stay_away_other_2
-  - Is this place a healthcare provider?: other_location_2_is_healthcare
-    datatype: yesnoradio
-    show if: stay_away_other_2
+---
+reconsider: True
+code: |
+  temp_list = []
+  
+  if stay_away_schools:
+    if confidential_schools:
+      if minor_kids_with_respondent or protect_petitioner_kids:
+        for school in schools:
+          if school.hide:
+            temp_list.appent(school)  
+
+  if stay_away_healthcare:
+    if confidential_healthcare:
+      if minor_kids_with_respondent or protect_petitioner_kids:
+        for provider in healthcare_providers:
+          if provider.hide:
+            temp_list.appent(provider)
+
+  confidential_locations = ALAddressList("confidential_locations", elements = temp_list )
+  
+  build_confidential_locations = True
+
 ---
 id: attend same school
 question: |
@@ -2998,28 +2981,6 @@ fields:
     code: |
       states_list()
     show if: pt_separate_return_location
-    
----
-# remove, combined
-#id: return location
-#question: |
-#  Where will the return from parenting time happen?
-#subquestion: |
-#  **This address will appear on your court papers.** Do not list a location you want to keep hidden from ${other_parties[0].name_full()}.
-#
-#  **Note:** The forms do not require a ZIP code for this address.
-#fields:
-#  - Name of location (if any): pt_return_location.name
-#    maxlength: 35
-#    required: False
-#  - Street address: pt_return_location.address
-#    address autocomplete: True
-#  - Address line 2: pt_return_location.unit
-#    required: False
-#  - City: pt_return_location.city
-#  - State: pt_return_location.state
-#    code: |
-#      states_list()
 ---
 id: immediate return after parenting time
 question: |
@@ -3061,7 +3022,6 @@ fields:
     show if:
       variable: pt_return_person_choice
       is: "other"
-      
 ---
 id: any personal property to award to petitioner
 question: |
@@ -4552,6 +4512,7 @@ objects:
   - op_instructions: ALDocument.using(title="Instructions", filename="instructions.pdf", has_addendum=False)
   - op_petition: ALDocument.using(title="Petition", filename="petition.pdf", has_addendum=False)
   - op_schools: ALDocument.using(title="Confidential Locations to be Notified", filename="confidential_locations.pdf", has_addendum=False)
+  - op_schools_2: ALDocument.using(title="Confidential Locations to be Notified", filename="confidential_locations.pdf", has_addendum=False)
   - additional_incidents: ALDocument.using(title="Additional Incidents of Abuse", filename="additional_incidents.pdf", has_addendum=False)
   - additional_cases: ALDocument.using(title="Additional Case Information", filename="additional_cases.pdf", has_addendum=False)
   - additional_cases_2: ALDocument.using(title="Additional Case Information", filename="additional_cases.pdf", has_addendum=False)
@@ -4578,6 +4539,7 @@ code: |
   plenary_op.enabled = False
   op_summons.enabled = True
   op_schools.enabled = False
+  op_schools_2.enabled = False
   affidavit_pt_supervisor.enabled = False
   efiling_exemption.enabled = True
   cook_dv_cover_sheet.enabled = False
@@ -4601,6 +4563,8 @@ code: |
       if other_cases.number() > 6:
         additional_cases_2.enabled = True
 
+  # the op_schools and op_schools_2 code needs to be reworked using confidential_locations list
+  
   if stay_away_schools:
     if (minor_kids_with_respondent and no_removal_school) or protect_petitioner_kids:
       if schools[0].hide:
@@ -4609,8 +4573,6 @@ code: |
       if (minor_kids_with_respondent and no_removal_school) or protect_petitioner_kids:
         if schools[1].hide:
           op_schools.enabled = True
-
-  # update op_schools to account for healthcare providers both as standalone hcp or as other locs
 
   if stay_away_other:
     if other_location_1_is_school:

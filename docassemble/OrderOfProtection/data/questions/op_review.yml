@@ -425,58 +425,39 @@ review:
       ${ word(yesno(stay_away_other)) }
 
       **Is this place a school?**
-      ${ word(yesno(other_location_1_is_school)) }
-
-      **Is this place a healthcare provider?**
-      ${ word(yesno(other_location_1_is_healthcare)) }      
+      ${ word(yesno(other_location_1_is_school)) }  
   - Edit: hide_other_address_1
     button: |
       **Do you want to hide the details of the place you want ${other_parties[0].name_full() } to stay away from?**
       ${ word(yesno(hide_other_address_1)) }
-    show if: stay_away_other and not other_location_1_is_school and not other_location_1_is_healthcare
+    show if: stay_away_other and not other_location_1_is_school
   - Edit: other_locations_hidden_description_1
     button: |
       **Other location description:**
       ${ other_locations_hidden_description_1 }
-    show if: stay_away_other and hide_other_address_1 and not other_location_1_is_school and not other_location_1_is_healthcare
+    show if: stay_away_other and hide_other_address_1 and not other_location_1_is_school
   - Edit: other_locations[0].address
     button: |
       **Other location name and address:**
       ${ other_locations[0].name + ", " + other_locations[0].on_one_line(bare=True) }
-    show if: stay_away_other and hide_other_address_1 == False and not other_location_1_is_school and not other_location_1_is_healthcare
+    show if: stay_away_other and hide_other_address_1 == False and not other_location_1_is_school
 
   - Edit: schools[2].address
     button: |
       **Other school name and address:**
       ${ schools[2].name }, ${ schools[2].on_one_line(bare=True) }
-    show if: stay_away_other and other_location_1_is_school and not other_location_1_is_healthcare
+    show if: stay_away_other and other_location_1_is_school
   - Edit: schools[2].hide
     button: |
       **Do you want to hide information about ${ schools[2].name } from  ${other_parties[0].name_full()}?**
       ${ word(yesno(schools[2].hide)) }
-    show if: stay_away_other and other_location_1_is_school and (minor_kids_with_respondent or protect_petitioner_kids) and not other_location_1_is_healthcare
+    show if: stay_away_other and other_location_1_is_school and (minor_kids_with_respondent or protect_petitioner_kids)
   - Edit: schools[2].type
     button: |
       **Confidential school information about ${ schools[2].name }:**
       ${ "Type: " + schools[2].type + ", Children who attend: " + comma_and_list(schools[2].kids_who_attend.true_values()) }
-    show if: stay_away_other and other_location_1_is_school and (minor_kids_with_respondent or protect_petitioner_kids) and not other_location_1_is_healthcare
+    show if: stay_away_other and other_location_1_is_school and (minor_kids_with_respondent or protect_petitioner_kids)
 
-  - Edit: healthcare_providers[2].address
-    button: |
-      **Other healthcare provider name and address:**
-      ${ healthcare_providers[2].name }, ${ healthcare_providers[2].on_one_line(bare=True) }
-    show if: stay_away_other and other_location_1_is_healthcare and not other_location_1_is_school
-  - Edit: healthcare_providers[2].hide
-    button: |
-      **Do you want to hide information about ${ healthcare_providers[2].name } from  ${other_parties[0].name_full()}?**
-      ${ word(yesno(healthcare_providers[2].hide)) }
-    show if: stay_away_other and other_location_1_is_healthcare and (minor_kids_with_respondent or protect_petitioner_kids) and not other_location_1_is_school
-  - Edit: healthcare_providers[2].kids_who_attend
-    button: |
-      **Children who go to ${ healthcare_providers[2].name }:**
-      ${ comma_and_list(healthcare_providers[2].kids_who_attend.true_values()) }
-    show if: stay_away_other and other_location_1_is_healthcare and (minor_kids_with_respondent or protect_petitioner_kids) and not other_location_1_is_school 
-  
   - Edit: stay_away_other_2
     button: |
       **Do you have another place you want ${other_parties[0].name_full()} to stay away from?**
@@ -484,56 +465,37 @@ review:
 
       **Is this place a school?**
       ${ word(yesno(other_location_2_is_school)) }
-      
-      **Is this place a healthcare provider?**
-      ${ word(yesno(other_location_2_is_healthcare)) }
   - Edit: hide_other_address_2
     button: |
       **Do you want to hide the details of the second place you want ${other_parties[0].name_full() } to stay away from?**
       ${ word(yesno(hide_other_address_2)) }
-    show if: stay_away_other_2 and not other_location_2_is_school and not other_location_2_is_healthcare
+    show if: stay_away_other_2 and not other_location_2_is_school
   - Edit: other_locations_hidden_description_2
     button: |
       **Second other location description:**
       ${ other_locations_hidden_description_2 }
-    show if: stay_away_other_2 and hide_other_address_2  and not other_location_2_is_school and not other_location_2_is_healthcare
+    show if: stay_away_other_2 and hide_other_address_2  and not other_location_2_is_school
   - Edit: other_locations[1].address
     button: |
       **Second location name and address:**
       ${ other_locations[1].name }, ${ other_locations[1].on_one_line(bare=True) }
-    show if: stay_away_other_2 and hide_other_address_2 == False and not other_location_2_is_school and not other_location_2_is_healthcare
+    show if: stay_away_other_2 and hide_other_address_2 == False and not other_location_2_is_school
 
   - Edit: schools[3].address
     button: |
       **Second other school name and address:**
       ${ schools[3].name }, ${ schools[3].on_one_line(bare=True) }
-    show if: stay_away_other_2 and other_location_2_is_school and not other_location_2_is_healthcare
+    show if: stay_away_other_2 and other_location_2_is_school
   - Edit: schools[3].hide
     button: |
       **Do you want to hide information about ${ schools[3].name } from  ${other_parties[0].name_full()}?**
       ${ word(yesno(schools[3].hide)) }
-    show if: stay_away_other_2 and other_location_2_is_school and (minor_kids_with_respondent or protect_petitioner_kids) and not other_location_2_is_healthcare
+    show if: stay_away_other_2 and other_location_2_is_school and (minor_kids_with_respondent or protect_petitioner_kids)
   - Edit: schools[3].type
     button: |
       **Confidential school information about ${ schools[3].name }:**
       ${ "Type: " + schools[3].type + ", Children who attend: " + comma_and_list(schools[3].kids_who_attend.true_values()) }
-    show if: stay_away_other_2 and other_location_2_is_school and (minor_kids_with_respondent or protect_petitioner_kids) and not other_location_2_is_healthcare
-
-  - Edit: healthcare_providers[3].address
-    button: |
-      **Other healthcare provider name and address:**
-      ${ healthcare_providers[3].name }, ${ healthcare_providers[3].on_one_line(bare=True) }
-    show if: stay_away_other and other_location_2_is_healthcare and not other_location_2_is_school
-  - Edit: healthcare_providers[3].hide
-    button: |
-      **Do you want to hide information about ${ healthcare_providers[3].name } from  ${other_parties[0].name_full()}?**
-      ${ word(yesno(healthcare_providers[3].hide)) }
-    show if: stay_away_other and other_location_2_is_healthcare and (minor_kids_with_respondent or protect_petitioner_kids) and not other_location_2_is_school
-  - Edit: healthcare_providers[3].kids_who_attend
-    button: |
-      **Children who go to ${ healthcare_providers[3].name }:**
-      ${ comma_and_list(healthcare_providers[3].kids_who_attend.true_values()) }
-    show if: stay_away_other and other_location_2_is_healthcare and (minor_kids_with_respondent or protect_petitioner_kids) and not other_location_2_is_school 
+    show if: stay_away_other_2 and other_location_2_is_school and (minor_kids_with_respondent or protect_petitioner_kids)
 
   - Edit: same_school
     button: |
@@ -2614,57 +2576,38 @@ review:
 
       **Is this place a school?**
       ${ word(yesno(other_location_1_is_school)) }
-
-      **Is this place a healthcare provider?**
-      ${ word(yesno(other_location_1_is_healthcare)) }      
   - Edit: hide_other_address_1
     button: |
       **Do you want to hide the details of the place you want ${other_parties[0].name_full() } to stay away from?**
       ${ word(yesno(hide_other_address_1)) }
-    show if: stay_away_other and not other_location_1_is_school and not other_location_1_is_healthcare
+    show if: stay_away_other and not other_location_1_is_school
   - Edit: other_locations_hidden_description_1
     button: |
       **Other location description:**
       ${ other_locations_hidden_description_1 }
-    show if: stay_away_other and hide_other_address_1 and not other_location_1_is_school and not other_location_1_is_healthcare
+    show if: stay_away_other and hide_other_address_1 and not other_location_1_is_school
   - Edit: other_locations[0].address
     button: |
       **Other location name and address:**
       ${ other_locations[0].name + ", " + other_locations[0].on_one_line(bare=True) }
-    show if: stay_away_other and hide_other_address_1 == False and not other_location_1_is_school and not other_location_1_is_healthcare
+    show if: stay_away_other and hide_other_address_1 == False and not other_location_1_is_school
 
   - Edit: schools[2].address
     button: |
       **Other school name and address:**
       ${ schools[2].name }, ${ schools[2].on_one_line(bare=True) }
-    show if: stay_away_other and other_location_1_is_school and not other_location_1_is_healthcare
+    show if: stay_away_other and other_location_1_is_school
   - Edit: schools[2].hide
     button: |
       **Do you want to hide information about ${ schools[2].name } from  ${other_parties[0].name_full()}?**
       ${ word(yesno(schools[2].hide)) }
-    show if: stay_away_other and other_location_1_is_school and (minor_kids_with_respondent or protect_petitioner_kids) and not other_location_1_is_healthcare
+    show if: stay_away_other and other_location_1_is_school and (minor_kids_with_respondent or protect_petitioner_kids)
   - Edit: schools[2].type
     button: |
       **Confidential school information about ${ schools[2].name }:**
       ${ "Type: " + schools[2].type + ", Children who attend: " + comma_and_list(schools[2].kids_who_attend.true_values()) }
-    show if: stay_away_other and other_location_1_is_school and (minor_kids_with_respondent or protect_petitioner_kids) and not other_location_1_is_healthcare
+    show if: stay_away_other and other_location_1_is_school and (minor_kids_with_respondent or protect_petitioner_kids)
 
-  - Edit: healthcare_providers[2].address
-    button: |
-      **Other healthcare provider name and address:**
-      ${ healthcare_providers[2].name }, ${ healthcare_providers[2].on_one_line(bare=True) }
-    show if: stay_away_other and other_location_1_is_healthcare and not other_location_1_is_school
-  - Edit: healthcare_providers[2].hide
-    button: |
-      **Do you want to hide information about ${ healthcare_providers[2].name } from  ${other_parties[0].name_full()}?**
-      ${ word(yesno(healthcare_providers[2].hide)) }
-    show if: stay_away_other and other_location_1_is_healthcare and (minor_kids_with_respondent or protect_petitioner_kids) and not other_location_1_is_school
-  - Edit: healthcare_providers[2].kids_who_attend
-    button: |
-      **Children who go to ${ healthcare_providers[2].name }:**
-      ${ comma_and_list(healthcare_providers[2].kids_who_attend.true_values()) }
-    show if: stay_away_other and other_location_1_is_healthcare and (minor_kids_with_respondent or protect_petitioner_kids) and not other_location_1_is_school 
-  
   - Edit: stay_away_other_2
     button: |
       **Do you have another place you want ${other_parties[0].name_full()} to stay away from?**
@@ -2672,56 +2615,37 @@ review:
 
       **Is this place a school?**
       ${ word(yesno(other_location_2_is_school)) }
-      
-      **Is this place a healthcare provider?**
-      ${ word(yesno(other_location_2_is_healthcare)) }
   - Edit: hide_other_address_2
     button: |
       **Do you want to hide the details of the second place you want ${other_parties[0].name_full() } to stay away from?**
       ${ word(yesno(hide_other_address_2)) }
-    show if: stay_away_other_2 and not other_location_2_is_school and not other_location_2_is_healthcare
+    show if: stay_away_other_2 and not other_location_2_is_school 
   - Edit: other_locations_hidden_description_2
     button: |
       **Second other location description:**
       ${ other_locations_hidden_description_2 }
-    show if: stay_away_other_2 and hide_other_address_2  and not other_location_2_is_school and not other_location_2_is_healthcare
+    show if: stay_away_other_2 and hide_other_address_2  and not other_location_2_is_school
   - Edit: other_locations[1].address
     button: |
       **Second location name and address:**
       ${ other_locations[1].name }, ${ other_locations[1].on_one_line(bare=True) }
-    show if: stay_away_other_2 and hide_other_address_2 == False and not other_location_2_is_school and not other_location_2_is_healthcare
+    show if: stay_away_other_2 and hide_other_address_2 == False and not other_location_2_is_school
 
   - Edit: schools[3].address
     button: |
       **Second other school name and address:**
       ${ schools[3].name }, ${ schools[3].on_one_line(bare=True) }
-    show if: stay_away_other_2 and other_location_2_is_school and not other_location_2_is_healthcare
+    show if: stay_away_other_2 and other_location_2_is_school
   - Edit: schools[3].hide
     button: |
       **Do you want to hide information about ${ schools[3].name } from  ${other_parties[0].name_full()}?**
       ${ word(yesno(schools[3].hide)) }
-    show if: stay_away_other_2 and other_location_2_is_school and (minor_kids_with_respondent or protect_petitioner_kids) and not other_location_2_is_healthcare
+    show if: stay_away_other_2 and other_location_2_is_school and (minor_kids_with_respondent or protect_petitioner_kids)
   - Edit: schools[3].type
     button: |
       **Confidential school information about ${ schools[3].name }:**
       ${ "Type: " + schools[3].type + ", Children who attend: " + comma_and_list(schools[3].kids_who_attend.true_values()) }
-    show if: stay_away_other_2 and other_location_2_is_school and (minor_kids_with_respondent or protect_petitioner_kids) and not other_location_2_is_healthcare
-
-  - Edit: healthcare_providers[3].address
-    button: |
-      **Other healthcare provider name and address:**
-      ${ healthcare_providers[3].name }, ${ healthcare_providers[3].on_one_line(bare=True) }
-    show if: stay_away_other and other_location_2_is_healthcare and not other_location_2_is_school
-  - Edit: healthcare_providers[3].hide
-    button: |
-      **Do you want to hide information about ${ healthcare_providers[3].name } from  ${other_parties[0].name_full()}?**
-      ${ word(yesno(healthcare_providers[3].hide)) }
-    show if: stay_away_other and other_location_2_is_healthcare and (minor_kids_with_respondent or protect_petitioner_kids) and not other_location_2_is_school
-  - Edit: healthcare_providers[3].kids_who_attend
-    button: |
-      **Children who go to ${ healthcare_providers[3].name }:**
-      ${ comma_and_list(healthcare_providers[3].kids_who_attend.true_values()) }
-    show if: stay_away_other and other_location_2_is_healthcare and (minor_kids_with_respondent or protect_petitioner_kids) and not other_location_2_is_school 
+    show if: stay_away_other_2 and other_location_2_is_school and (minor_kids_with_respondent or protect_petitioner_kids)
   
   - Edit: same_school
     button: |
