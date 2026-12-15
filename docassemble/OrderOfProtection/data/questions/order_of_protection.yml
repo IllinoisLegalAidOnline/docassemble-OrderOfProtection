@@ -194,14 +194,18 @@ code: |
           healthcare_providers[1].kids_who_attend
     confidential_healthcare
 
-  # TODO: update stay away other code & questions to account for healthcare providers
   if stay_away_other:
     if other_location_1_is_school:
       schools[2].name
       if minor_kids_with_respondent or protect_petitioner_kids:
         if schools[2].hide:
           schools[2].type
-    else:  
+    elif other_location_1_is_healthcare:
+      healthcare_providers[2].name
+      if healthcare_providers[2].hide:
+        if minor_kids_with_respondent or protect_petitioner_kids:
+          healthcare_providers[2].kids_who_attend
+    else:
       if hide_other_address_1:
         other_locations_hidden_description_1
       else:  
@@ -214,6 +218,11 @@ code: |
         if minor_kids_with_respondent or protect_petitioner_kids:
           if schools[3].hide:
             schools[3].type
+      elif other_location_2_is_healthcare:
+        healthcare_providers[3].name
+        if healthcare_providers[3].hide:
+          if minor_kids_with_respondent or protect_petitioner_kids:
+            healthcare_providers[3].kids_who_attend
       else:
         if hide_other_address_2:
           other_locations_hidden_description_2
@@ -1162,7 +1171,7 @@ fields:
       **Plenary (long-term) Order of Protection**
           
       * Judge can give this order on a later date, after ${other_parties[0].name_full()} has been notified
-      * Lasts for up to 2 years
+      * Lasts for up to two years
       * ${other_parties[0].name_full()} will have a chance to participate in the court case
 validation code: |
   if not (eop or pop):
@@ -1182,7 +1191,7 @@ content: |
       **Plenary (long-term) Order of Protection:**
           
       * Judge can give this order on a later date, after ${other_parties[0].name_full()} has been notified
-      * Lasts for up to 2 years
+      * Lasts for up to two years
       * ${other_parties[0].name_full()} will have a chance to participate in the court case
 ---
 id: other ops
@@ -1807,7 +1816,7 @@ id: stay away work question
 question: |
   Do you want ${other_parties[0].name_full()} to stay away from where you work while you are there?
 subquestion: |
-  The statewide Order of Protection forms have space for up to 2 places of employment.
+  The statewide Order of Protection forms have space for up to two places of employment.
   
   If you do not want to list where you work on your court papers, you can hide it on the next screen.
 fields:
@@ -1869,11 +1878,11 @@ question: |
   Do you want ${other_parties[0].name_full()} to stay away from any schools, kindergartens, or daycare centers while you or people you want to protect are there?
 subquestion: |
   % if minor_kids_with_respondent or protect_petitioner_kids:
-  The statewide Order of Protection forms have space for up to 2 schools or daycares. If you need to list more than 2 schools or daycares, you can add them as "other places" you want ${other_parties[0].name_full()} to stay away from.
+  The statewide Order of Protection forms have space for up to two schools or daycares. If you need to list more than two schools or daycares, you can add them as "other places" you want ${other_parties[0].name_full()} to stay away from.
   
   **Note:** You can keep the name and address of these schools confidential if your children attend them.
   % else:
-  The statewide Order of Protection forms have space for up to 2 schools or daycares.
+  The statewide Order of Protection forms have space for up to two schools or daycares.
   % endif
 fields:
   - no label: stay_away_schools
@@ -1917,9 +1926,9 @@ subquestion: |
   So far you entered: ${ schools[0].name }
 
   % if minor_kids_with_respondent or protect_petitioner_kids:
-  **Note:** You can enter up to 2 schools or daycares that you want ${other_parties[0].name_full()} to stay away from. If you need to list more than 2 schools or daycares, you can add them as "other places" you want ${other_parties[0].name_full()} to stay away from.
+  **Note:** You can enter up to two schools or daycares that you want ${other_parties[0].name_full()} to stay away from. If you need to list more than two schools or daycares, you can add them as "other places" you want ${other_parties[0].name_full()} to stay away from.
   % else:
-  **Note:** You can enter up to 2 schools or daycares that you want ${other_parties[0].name_full()} to stay away from.
+  **Note:** You can enter up to two schools or daycares that you want ${other_parties[0].name_full()} to stay away from.
   % endif
 fields:
   - no label: stay_away_schools_2
@@ -1976,10 +1985,10 @@ id: stay away healthcare question
 question: |
   Do you want ${other_parties[0].name_full()} to stay away from any healthcare providers while you or people you want to protect are there?
 subquestion: |
-  The statewide Order of Protection forms have space for up to 2 healthcare providers.
+  The statewide Order of Protection forms have space for up to two healthcare providers.
   % if max_other_places > 0:
     
-  If you need to list more than 2 healthcare providers, you can add up to ${ str(max_other_places)  } as "other places" you want ${other_parties[0].name_full()} to stay away from.
+  If you need to list more than two healthcare providers, you can add up to ${ nice_number(max_other_places)  } as "other places" you want ${other_parties[0].name_full()} to stay away from.
   % endif
 
   **Note:** You can keep the name and address of these healthcare providers confidential.
@@ -2019,7 +2028,7 @@ question: |
 subquestion: |
   So far you entered: ${ healthcare_providers[0].name }
 
-  **Note:** You can enter up to 2 healthcare providers that you want ${other_parties[0].name_full()} to stay away from. If you need to list more than 2 healthcare providers, you can add them as "other places" you want ${other_parties[0].name_full()} to stay away from.
+  **Note:** You can enter up to two healthcare providers that you want ${other_parties[0].name_full()} to stay away from. If you need to list more than two healthcare providers, you can add them as "other places" you want ${other_parties[0].name_full()} to stay away from.
 fields:
   - no label: stay_away_healthcare_2
     datatype: yesnoradio
@@ -2053,15 +2062,15 @@ code: |
   
   if minor_kids_with_respondent or protect_petitioner_kids:
     if stay_away_schools:
-      if schools.number() == 3:
+      if schools.number_gathered() == 3:
         max_other_places = 1
-      elif schools.number() == 4:
+      elif schools.number_gathered() == 4:
         max_other_places = 0
 
   if stay_away_healthcare:
-    if healthcare_providers.number() == 1:
+    if healthcare_providers.number_gathered() == 3:
       max_other_places -= max_other_places
-    elif healthcare_providers.number() == 2:
+    elif healthcare_providers.number_gathered() == 4:
       max_other_places -= max_other_places
 
   count_other_places = True  
@@ -2120,7 +2129,6 @@ subquestion: |
   This description will appear on your court papers.
 fields:
   - Description: other_locations_hidden_description_2
-
 ---
 id: stay away other location info
 question: |
@@ -2150,6 +2158,8 @@ question: |
 subquestion: |
   % if other_location_1_is_school:
   So far you entered: ${ schools[2].name }
+  % elif other_location_1_is_healthcare:
+  So far you entered: ${ healthcare_providers[2].name }
   % else:
   % if hide_other_address_1:
   So far you entered: ${ other_locations_hidden_description_1 }
@@ -2158,11 +2168,14 @@ subquestion: |
   % endif
   % endif
 
-  The statewide Order of Protection forms have space for up to 2 other places in total.  
+  The statewide Order of Protection forms have space for up to two other places in total.  
 fields:
   - no label: stay_away_other_2
     datatype: yesnoradio
   - Is this place a school?: other_location_2_is_school
+    datatype: yesnoradio
+    show if: stay_away_other_2
+  - Is this place a healthcare provider?: other_location_2_is_healthcare
     datatype: yesnoradio
     show if: stay_away_other_2
 ---
@@ -3822,7 +3835,7 @@ id: more warrant locations
 question: |
   Is there another location you want law enforcement to include in the search warrant?
 subquestion: |
-  You can enter up to 2 locations in total.
+  You can enter up to two locations in total.
 
   So far you told us about: 
   
