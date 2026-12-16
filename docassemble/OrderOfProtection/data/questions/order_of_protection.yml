@@ -2148,14 +2148,13 @@ code: |
       if minor_kids_with_respondent or protect_petitioner_kids:
         for school in schools:
           if school.hide:
-            temp_list.appent(school)  
+            temp_list.append(school)  
 
   if stay_away_healthcare:
     if confidential_healthcare:
-      if minor_kids_with_respondent or protect_petitioner_kids:
-        for provider in healthcare_providers:
-          if provider.hide:
-            temp_list.appent(provider)
+      for provider in healthcare_providers:
+        if provider.hide:
+          temp_list.append(provider)
 
   confidential_locations = ALAddressList("confidential_locations", elements = temp_list )
   
@@ -4538,6 +4537,7 @@ code: |
   emergency_op.enabled = False
   plenary_op.enabled = False
   op_summons.enabled = True
+  confidential_locations_bundle.enabled = False
   op_schools.enabled = False
   op_schools_2.enabled = False
   affidavit_pt_supervisor.enabled = False
@@ -4563,26 +4563,37 @@ code: |
       if other_cases.number() > 6:
         additional_cases_2.enabled = True
 
-  # the op_schools and op_schools_2 code needs to be reworked using confidential_locations list
+  # new confidential locations code
+  if (stay_away_schools and confidential_schools) or (stay_away_healthcare and confidential_healthcare):
+    if confidential_locations.number() > 0:
+      num_places = 0
+      for place in confidential_locations:
+        if (confidential_schools and place.is_school and place.hide) or (confidential_healthcare and place.hide):
+          num_places += 1
+      confidential_locations_bundle.enabled = True
+      op_schools.enabled = True
+      if num_places > 4:
+        op_schools_2.enabled = True
   
-  if stay_away_schools:
-    if (minor_kids_with_respondent and no_removal_school) or protect_petitioner_kids:
-      if schools[0].hide:
-        op_schools.enabled = True
-    if stay_away_schools_2:
-      if (minor_kids_with_respondent and no_removal_school) or protect_petitioner_kids:
-        if schools[1].hide:
-          op_schools.enabled = True
-
-  if stay_away_other:
-    if other_location_1_is_school:
-      if (minor_kids_with_respondent and no_removal_school) or protect_petitioner_kids:
-        if schools[2].hide:
-          op_schools.enabled = True
-    if stay_away_other_2 and other_location_2_is_school:
-      if (minor_kids_with_respondent and no_removal_school) or protect_petitioner_kids:
-        if schools[3].hide:
-          op_schools.enabled = True
+  # old confidential locations code  
+  #if stay_away_schools:
+  #  if (minor_kids_with_respondent and no_removal_school) or protect_petitioner_kids:
+  #    if schools[0].hide:
+  #      op_schools.enabled = True
+  #  if stay_away_schools_2:
+  #    if (minor_kids_with_respondent and no_removal_school) or protect_petitioner_kids:
+  #      if schools[1].hide:
+  #        op_schools.enabled = True
+  #
+  #if stay_away_other:
+  #  if other_location_1_is_school:
+  #    if (minor_kids_with_respondent and no_removal_school) or protect_petitioner_kids:
+  #      if schools[2].hide:
+  #        op_schools.enabled = True
+  #  if stay_away_other_2 and other_location_2_is_school:
+  #    if (minor_kids_with_respondent and no_removal_school) or protect_petitioner_kids:
+  #      if schools[3].hide:
+  #        op_schools.enabled = True
   
   if minor_kids_with_respondent:
     if court_make_children_decisions:
@@ -4612,8 +4623,9 @@ code: |
 objects:
   - op_petition_single_pdf_bundle: ALDocumentBundle.using(elements=[op_petition, additional_cases, additional_cases_2, additional_incidents], filename="petition.pdf", title="Petition for Order of Protection")
   - sheriff_info_bundle: ALDocumentBundle.using(elements=[sheriff_cover_sheet, cook_sheriff_info_sheet], filename="cook_sheriff_info_sheet.pdf", title="Confidential Sheriff Information Sheet")
-  - al_user_bundle: ALDocumentBundle.using(elements=[op_instructions, cook_dv_cover_sheet, op_petition_single_pdf_bundle, op_schools, op_warrant_info_sheet, op_warrant, emergency_op, plenary_op, op_summons, sheriff_info_bundle, affidavit_pt_supervisor, efiling_exemption], filename="order_of_protection.pdf", title="All forms")
-  - al_court_bundle: ALDocumentBundle.using(elements=[cook_dv_cover_sheet, op_petition_single_pdf_bundle, op_schools, op_warrant_info_sheet, op_warrant, emergency_op, plenary_op, op_summons, cook_sheriff_info_sheet, efiling_exemption], filename="order_of_protection.pdf", title="All forms")
+  - confidential_locations_bundle: ALDocumentBundle.using(elements=[op_schools, op_schools_2], filename="confidential_locations.pdf", title="Confidential Locations to be Notified")
+  - al_user_bundle: ALDocumentBundle.using(elements=[op_instructions, cook_dv_cover_sheet, op_petition_single_pdf_bundle, confidential_locations_bundle, op_warrant_info_sheet, op_warrant, emergency_op, plenary_op, op_summons, sheriff_info_bundle, affidavit_pt_supervisor, efiling_exemption], filename="order_of_protection.pdf", title="All forms")
+  - al_court_bundle: ALDocumentBundle.using(elements=[cook_dv_cover_sheet, op_petition_single_pdf_bundle, confidential_locations_bundle, op_warrant_info_sheet, op_warrant, emergency_op, plenary_op, op_summons, cook_sheriff_info_sheet, efiling_exemption], filename="order_of_protection.pdf", title="All forms")
 
 ---
 attachment:
@@ -5265,6 +5277,16 @@ attachment:
         % else:
         ${ "" }
         % endif
+    - "pt_transportation_end_person_name": |
+        % if pt_transportation_end == "petitioner" and (parenting_time == "restrict" or parenting_time == "grant"):
+        ${ "Petitioner" }
+        % elif pt_transportation_end == "respondent" and (parenting_time == "restrict" or parenting_time == "grant"):
+        ${ "Respondent" }
+        % elif pt_transportation_end == "other" and (parenting_time == "restrict" or parenting_time == "grant"):
+        ${ pt_transportation_end_person.name_full() }
+        % else:
+        ${ "" }
+        % endif
     - "pt_pickup_location_cb": ${ True if pt_separate_pickup_location == True and (parenting_time == "restrict" or parenting_time == "grant") else "" }
     - "pt_pickup_location_name": |
         % if pt_separate_pickup_location == True and (parenting_time == "restrict" or parenting_time == "grant"):
@@ -5582,7 +5604,9 @@ attachment:
     - "cell_number_2": ${ phone_number_formatted(cell_numbers[1].name.text) if separate_phone_service else '' }
     - "cell_number_3": ${ phone_number_formatted(cell_numbers[2].name.text) if separate_phone_service else '' }
     - "cell_number_4": ${ phone_number_formatted(cell_numbers[3].name.text) if separate_phone_service else '' }
-
+    - "remove_digital_cb": ${ True if remove_digital.any_true() else '' }
+    - "remove_files": ${ True if remove_digital["files"] == True else '' }
+    - "remove_tracking": ${ True if remove_digital["tracking"] == True else '' }
       # page 14    
     - "for_self": ${ True }
     - "petitioner_signature": ${ users[0].name_full() if e_signature else '' }
@@ -5617,28 +5641,81 @@ attachment:
     - "respondent": ${other_parties[0].name_full()}
     - "case_number__1": ${ case_number }
 
-    - "school_1_kids": ${ comma_and_list(schools[0].kids_who_attend.true_values()) if stay_away_schools and schools[0].hide == True else '' }
-    - "school_1_name": ${ schools[0].name if stay_away_schools and schools[0].hide == True else ''}
-    - "school_1_type_school": ${ True if stay_away_schools and (schools[0].hide == True and schools[0].type=='school') else '' }
-    - "school_1_type_daycare": ${ True if stay_away_schools and (schools[0].hide == True and schools[0].type=='daycare') else '' }
-    - "school_1_address": ${ schools[0].on_one_line(bare=True) if stay_away_schools and schools[0].hide == True else '' }
-    - "school_2_kids": ${ comma_and_list(schools[1].kids_who_attend.true_values())  if stay_away_schools and stay_away_schools_2 and schools[1].hide == True else ''}
-    - "school_2_name": ${ schools[1].name if stay_away_schools and stay_away_schools_2 and schools[1].hide == True else '' }
-    - "school_2_type_school": ${ True if stay_away_schools and stay_away_schools_2 and (schools[1].hide == True and schools[1].type=='school') else '' }
-    - "school_2_type_daycare": ${ True if stay_away_schools and stay_away_schools_2 and (schools[1].hide == True and schools[1].type=='daycare') else '' }
-    - "school_2_address": ${ schools[1].on_one_line(bare=True) if stay_away_schools and stay_away_schools_2 and schools[1].hide == True else '' }
+    - "school_1_name": ${ confidential_locations[0].name if confidential_locations.number() > 0 else '' }
+    - "school_1_kids": ${ comma_and_list(confidential_locations[0].kids_who_attend.true_values()) if confidential_locations.number() > 0 else '' }
+    - "school_1_type_school": ${ True if confidential_locations.number() > 0 and confidential_locations[0].type=='school' else '' }
+    - "school_1_type_daycare": ${ True if confidential_locations.number() > 0 and confidential_locations[0].type=='daycare' else '' }
+    - "school_1_type_healthcare": ${ True if confidential_locations.number() > 0 and confidential_locations[0].type!='school' and confidential_locations[0].type!='daycare' else '' }
+    - "school_1_address": ${ confidential_locations[0].on_one_line(bare=True) if confidential_locations.number() > 0 else '' }
+    - "school_2_name": ${ confidential_locations[1].name if confidential_locations.number() > 1 else '' }
+    - "school_2_kids": ${ comma_and_list(confidential_locations[1].kids_who_attend.true_values()) if confidential_locations.number() > 1 else '' }
+    - "school_2_type_school": ${ True if confidential_locations.number() > 1 and confidential_locations[1].type=='school' else '' }
+    - "school_2_type_daycare": ${ True if confidential_locations.number() > 1 and confidential_locations[1].type=='daycare' else '' }
+    - "school_2_type_healthcare": ${ True if confidential_locations.number() > 1 and confidential_locations[1].type!='school' and confidential_locations[1].type!='daycare' else '' }
+    - "school_2_address": ${ confidential_locations[1].on_one_line(bare=True) if confidential_locations.number() > 1 else '' }
+    - "school_3_name": ${ confidential_locations[2].name if confidential_locations.number() > 2 else '' }
+    - "school_3_kids": ${ comma_and_list(confidential_locations[2].kids_who_attend.true_values()) if confidential_locations.number() > 2 else '' }
+    - "school_3_type_school": ${ True if confidential_locations.number() > 2 and confidential_locations[2].type=='school' else '' }
+    - "school_3_type_daycare": ${ True if confidential_locations.number() > 2 and confidential_locations[2].type=='daycare' else '' }
+    - "school_3_type_healthcare": ${ True if confidential_locations.number() > 2 and confidential_locations[2].type!='school' and confidential_locations[2].type!='daycare' else '' }
+    - "school_3_address": ${ confidential_locations[2].on_one_line(bare=True) if confidential_locations.number() > 2 else '' }
+    - "school_4_name": ${ confidential_locations[3].name if confidential_locations.number() > 3 else '' }
+    - "school_4_kids": ${ comma_and_list(confidential_locations[3].kids_who_attend.true_values()) if confidential_locations.number() > 3 else '' }
+    - "school_4_type_school": ${ True if confidential_locations.number() > 3 and confidential_locations[3].type=='school' else '' }
+    - "school_4_type_daycare": ${ True if confidential_locations.number() > 3 and confidential_locations[3].type=='daycare' else '' }
+    - "school_4_type_healthcare": ${ True if confidential_locations.number() > 3 and confidential_locations[3].type!='school' and confidential_locations[3].type!='daycare' else '' }
+    - "school_4_address": ${ confidential_locations[3].on_one_line(bare=True) if confidential_locations.number() > 3 else '' }
 
-    - "school_3_kids": ${ comma_and_list(schools[2].kids_who_attend.true_values()) if stay_away_other and other_location_1_is_school and schools[2].hide == True else '' }
-    - "school_3_name": ${ schools[2].name if stay_away_other and other_location_1_is_school and schools[2].hide == True else ''}
-    - "school_3_type_school": ${ True if stay_away_other and other_location_1_is_school and (schools[2].hide == True and schools[2].type=='school') else '' }
-    - "school_3_type_daycare": ${ True if stay_away_other and other_location_1_is_school and (schools[2].hide == True and schools[2].type=='daycare') else '' }
-    - "school_3_address": ${ schools[2].on_one_line(bare=True) if stay_away_other and other_location_1_is_school and schools[2].hide == True else '' }
+---
+attachment:
+  variable name: op_schools_2[i]
+  name: confidential_schools_2
+  filename: confidential_schools_2
+  skip undefined: True
+  editable: False
+  pdf template file: op_schools.pdf
+  fields:
+    - "county": ${ trial_court.address.county }
+    - "petitioner": ${ users[0].name_full() }
+    - "obo_minor_cb": ${ True if protect_obo_minor else '' }
+    - "obo_high_risk_adult_cb": ${ True if protect_high_risk_adult else '' }
+    - "obo_child_or_adult_name": |
+        % if protect_obo_minor and protect_high_risk_adult:
+        ${ obo_minor.name_full() }, ${ high_risk_adult.name_full() }
+        % elif protect_obo_minor:
+        ${ obo_minor.name_full() }
+        % elif protect_high_risk_adult:
+        ${ high_risk_adult.name_full() }
+        % else:
+        ${""}
+        % endif
+    - "respondent": ${other_parties[0].name_full()}
+    - "case_number__1": ${ case_number }
 
-    - "school_4_name": ${ schools[3].name if stay_away_other and stay_away_other_2 and other_location_2_is_school and schools[3].hide == True else '' }
-    - "school_4_kids": ${ comma_and_list(schools[3].kids_who_attend.true_values()) if stay_away_other and stay_away_other_2 and other_location_2_is_school and schools[3].hide == True else '' }
-    - "school_4_type_school": ${ True if stay_away_other and stay_away_other_2 and other_location_2_is_school and (schools[3].hide == True and schools[3].type=='school') else '' }
-    - "school_4_type_daycare": ${ True if stay_away_other and stay_away_other_2 and other_location_2_is_school and (schools[3].hide == True and schools[3].type=='daycare') else '' }
-    - "school_4_address": ${ schools[3].on_one_line(bare=True) if stay_away_other and stay_away_other_2 and other_location_2_is_school and schools[3].hide == True else '' }
+    - "school_1_name": ${ confidential_locations[4].name if confidential_locations.number() > 4 else '' }
+    - "school_1_kids": ${ comma_and_list(confidential_locations[4].kids_who_attend.true_values()) if confidential_locations.number() > 4 else '' }
+    - "school_1_type_school": ${ True if confidential_locations.number() > 4 and confidential_locations[4].type=='school' else '' }
+    - "school_1_type_daycare": ${ True if confidential_locations.number() > 4 and confidential_locations[4].type=='daycare' else '' }
+    - "school_1_type_healthcare": ${ True if confidential_locations.number() > 4 and confidential_locations[4].type!='school' and confidential_locations[4].type!='daycare' else '' }
+    - "school_1_address": ${ confidential_locations[4].on_one_line(bare=True) if confidential_locations.number() > 4 else '' }
+    - "school_2_name": ${ confidential_locations[5].name if confidential_locations.number() > 5 else '' }
+    - "school_2_kids": ${ comma_and_list(confidential_locations[5].kids_who_attend.true_values()) if confidential_locations.number() > 5 else '' }
+    - "school_2_type_school": ${ True if confidential_locations.number() > 5 and confidential_locations[5].type=='school' else '' }
+    - "school_2_type_daycare": ${ True if confidential_locations.number() > 5 and confidential_locations[5].type=='daycare' else '' }
+    - "school_2_type_healthcare": ${ True if confidential_locations.number() > 5 and confidential_locations[5].type!='school' and confidential_locations[5].type!='daycare' else '' }
+    - "school_2_address": ${ confidential_locations[5].on_one_line(bare=True) if confidential_locations.number() > 5 else '' }
+    - "school_3_name": ${ confidential_locations[6].name if confidential_locations.number() > 6 else '' }
+    - "school_3_kids": ${ comma_and_list(confidential_locations[6].kids_who_attend.true_values()) if confidential_locations.number() > 6 else '' }
+    - "school_3_type_school": ${ True if confidential_locations.number() > 6 and confidential_locations[6].type=='school' else '' }
+    - "school_3_type_daycare": ${ True if confidential_locations.number() > 6 and confidential_locations[6].type=='daycare' else '' }
+    - "school_3_type_healthcare": ${ True if confidential_locations.number() > 6 and confidential_locations[6].type!='school' and confidential_locations[6].type!='daycare' else '' }
+    - "school_3_address": ${ confidential_locations[6].on_one_line(bare=True) if confidential_locations.number() > 6 else '' }
+    - "school_4_name": ${ confidential_locations[7].name if confidential_locations.number() > 7 else '' }
+    - "school_4_kids": ${ comma_and_list(confidential_locations[7].kids_who_attend.true_values()) if confidential_locations.number() > 7 else '' }
+    - "school_4_type_school": ${ True if confidential_locations.number() > 7 and confidential_locations[7].type=='school' else '' }
+    - "school_4_type_daycare": ${ True if confidential_locations.number() > 7 and confidential_locations[7].type=='daycare' else '' }
+    - "school_4_type_healthcare": ${ True if confidential_locations.number() > 7 and confidential_locations[7].type!='school' and confidential_locations[7].type!='daycare' else '' }
+    - "school_4_address": ${ confidential_locations[7].on_one_line(bare=True) if confidential_locations.number() > 7 else '' }
       
 ---
 attachment:
@@ -6569,7 +6646,8 @@ attachment:
         % endif
         
         % endif
-
+    - "no_removal_school_confidential_cb": ${ "" }
+      
     - "schools_get_order": ${ True if (stay_away_schools or (stay_away_other and other_location_1_is_school)) and minor_kids_with_respondent else '' }
     
       # page 6
@@ -6672,6 +6750,16 @@ attachment:
         ${ "Respondent" }
         % elif pt_transportation == "other" and (parenting_time == "restrict" or parenting_time == "grant"):
         ${ pt_transportation_person.name_full() }
+        % else:
+        ${ "" }
+        % endif
+    - "pt_transportation_end_person_name": |
+        % if pt_transportation_end == "petitioner" and (parenting_time == "restrict" or parenting_time == "grant"):
+        ${ "Petitioner" }
+        % elif pt_transportation_end == "respondent" and (parenting_time == "restrict" or parenting_time == "grant"):
+        ${ "Respondent" }
+        % elif pt_transportation_end == "other" and (parenting_time == "restrict" or parenting_time == "grant"):
+        ${ pt_transportation_end_person.name_full() }
         % else:
         ${ "" }
         % endif
@@ -6895,6 +6983,9 @@ attachment:
     - "cell_number_2": ${ phone_number_formatted(cell_numbers[1].name.text) if separate_phone_service else '' }
     - "cell_number_3": ${ phone_number_formatted(cell_numbers[2].name.text) if separate_phone_service else '' }
     - "cell_number_4": ${ phone_number_formatted(cell_numbers[3].name.text) if separate_phone_service else '' }
+    - "remove_digital_cb": ${ True if remove_digital.any_true() else '' }
+    - "remove_files": ${ True if remove_digital["files"] == True else '' }
+    - "remove_tracking": ${ True if remove_digital["tracking"] == True else '' }
 
      # page 13
 
@@ -7456,6 +7547,7 @@ attachment:
         % endif
         
         % endif
+    - "no_removal_school_confidential_cb": ${ "" }
 
     # page 6
         
@@ -7562,6 +7654,16 @@ attachment:
         ${ "Respondent" }
         % elif pt_transportation == "other" and (parenting_time == "restrict" or parenting_time == "grant"):
         ${ pt_transportation_person.name_full() }
+        % else:
+        ${ "" }
+        % endif
+    - "pt_transportation_end_person_name": |
+        % if pt_transportation_end == "petitioner" and (parenting_time == "restrict" or parenting_time == "grant"):
+        ${ "Petitioner" }
+        % elif pt_transportation_end == "respondent" and (parenting_time == "restrict" or parenting_time == "grant"):
+        ${ "Respondent" }
+        % elif pt_transportation_end == "other" and (parenting_time == "restrict" or parenting_time == "grant"):
+        ${ pt_transportation_end_person.name_full() }
         % else:
         ${ "" }
         % endif
@@ -7881,6 +7983,9 @@ attachment:
     - "cell_number_2": ${ phone_number_formatted(cell_numbers[1].name.text) if separate_phone_service else '' }
     - "cell_number_3": ${ phone_number_formatted(cell_numbers[2].name.text) if separate_phone_service else '' }
     - "cell_number_4": ${ phone_number_formatted(cell_numbers[3].name.text) if separate_phone_service else '' }
+    - "remove_digital_cb": ${ True if remove_digital.any_true() else '' }
+    - "remove_files": ${ True if remove_digital["files"] == True else '' }
+    - "remove_tracking": ${ True if remove_digital["tracking"] == True else '' }
 
      # page 15
 
