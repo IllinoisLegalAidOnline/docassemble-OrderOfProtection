@@ -1220,7 +1220,7 @@ review:
     button: |
       **Do you have other information about ${other_parties[0].name_full()} that could help law enforcement with the warrant?**
       ${ word(yesno(has_helpful_warrant_info))}      
-    show if: firearms_relief['warrant']
+    show if: firearms_threat and firearms_relief['warrant']
   - Edit: has_helpful_warrant_info
     button: |
       **Other information that could help law enforcement with the warrant:**
@@ -1230,7 +1230,20 @@ review:
     button: |
       **Have you made a report of domestic violence to law enforcement within the last 90 days?**
       ${ word(yesno(made_dv_report))}
-    show if: firearms_threat
+    show if: firearms_threat and firearms_relief['warrant']
+  - Edit: add_reports
+    button: |
+      **Do you want to add recent police report records?**
+      ${ word(yesno(add_reports))}
+    show if: firearms_threat and firearms_relief['warrant'] and made_dv_report
+  - Edit: recent_reports.revisit
+    button: |
+      **Recent police reports that may help with the search warrant: (Edit to change details)**
+
+      % for report in recent_reports:
+      * Report on ${ report.date or "(date not entered)" } to ${ report.agency or "(agency not entered)" }, number: ${ report.name.text or "(number not entered)" }
+      % endfor
+    show if: firearms_threat and firearms_relief['warrant'] and made_dv_report
   - Edit: firearms_eop_notice
     button: |
       **Are you worried that ${other_parties[0].name_full()} might hurt you or the people you want to protect when they learn about the Order of Protection?**
@@ -2125,6 +2138,31 @@ columns:
       row_item.description if defined("row_item.description") else ""
   - Details (including when ${other_parties[0].name_full()} is there, others at the location): |
       action_button_html(url_action(row_item.attr_name("address")), label="Edit", icon="pencil-alt")
+delete buttons: True
+confirm: True
+---
+id: police report revisit review screen
+continue button field: recent_reports.revisit
+question: |
+  Edit the police reports to help with the search warrant
+subquestion: |
+  ${ recent_reports.table }
+
+  % if recent_reports.number_gathered() < 3:
+  ${ recent_reports.add_action() }
+  % endif
+---
+table: recent_reports.table
+rows: recent_reports
+columns:
+  - Date: |
+      row_item.date if hasattr(row_item, "date") else ""
+  - Number: |
+      row_item.name.text if hasattr(row_item.name, "text") else ""
+  - Law enforcement agency: |
+      row_item.agency if hasattr(row_item, "agency") else ""
+  - Change details: |
+      action_button_html(url_action(row_item.attr_name("agency")), label="Edit", icon="pencil-alt")
 delete buttons: True
 confirm: True
 ---
@@ -3381,7 +3419,7 @@ review:
   - Edit: warrant_location_list.revisit
     button: |
       **Locations you want to include in a search warrant: (Edit to change details)**
-      
+
       % for my_var in warrant_location_list:
         * ${ my_var.on_one_line(bare=True) }
       % endfor
@@ -3390,7 +3428,7 @@ review:
     button: |
       **Do you have other information about ${other_parties[0].name_full()} that could help law enforcement with the warrant?**
       ${ word(yesno(has_helpful_warrant_info))}      
-    show if: firearms_relief['warrant']
+    show if: firearms_threat and firearms_relief['warrant']
   - Edit: has_helpful_warrant_info
     button: |
       **Other information that could help law enforcement with the warrant:**
@@ -3400,7 +3438,20 @@ review:
     button: |
       **Have you made a report of domestic violence to law enforcement within the last 90 days?**
       ${ word(yesno(made_dv_report))}
-    show if: firearms_threat
+    show if: firearms_threat and firearms_relief['warrant']
+  - Edit: add_reports
+    button: |
+      **Do you want to add recent police report records?**
+      ${ word(yesno(add_reports))}
+    show if: firearms_threat and firearms_relief['warrant'] and made_dv_report
+  - Edit: recent_reports.revisit
+    button: |
+      **Recent police reports that may help with the search warrant: (Edit to change details)**
+
+      % for report in recent_reports:
+      * Report on ${ report.date or "(date not entered)" } to ${ report.agency or "(agency not entered)" }, number: ${ report.name.text or "(number not entered)" }
+      % endfor
+    show if: firearms_threat and firearms_relief['warrant'] and made_dv_report
   - Edit: firearms_eop_notice
     button: |
       **Are you worried that ${other_parties[0].name_full()} might hurt you or the people you want to protect when they learn about the Order of Protection?**
